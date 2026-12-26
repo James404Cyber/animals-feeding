@@ -221,7 +221,7 @@
     }
     .day-button.today:not(.active) { border-color: #78bda9; color: var(--green-dark); background: #f7fcfa; }
     .day-short { display: block; font-size: 12px; font-weight: 800; }
-    .day-count { display: block; margin-top: 4px; font-size: 10px; opacity: .78; }
+    .day-count { display: block; margin-top: 4px; font-size: 10px; font-weight: 700; opacity: .95; }
     .day-body {
       padding: 24px 26px 28px;
       background: linear-gradient(180deg, #e4f3ec 0%, #edf7f1 100%);
@@ -454,7 +454,7 @@
       .week-strip { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; padding: 0 10px 14px; overflow-x: hidden; }
       .day-button { min-width: 0; min-height: 68px; padding: 8px 2px; border-radius: 13px; }
       .day-short { font-size: 9px; overflow-wrap: anywhere; }
-      .day-count { font-size: 8px; }
+      .day-count { font-size: 9px; font-weight: 750; line-height: 1.2; }
       .day-body { padding: 17px 11px 18px; }
       .day-heading h3 { font-size: 15px; }
       .day-total { max-width: 150px; text-align: end; font-size: 9px; }
@@ -463,8 +463,11 @@
       .animal-name { font-size: 15px; }
       .animal-meta { font-size: 9px; }
       .animal-limit { font-size: 10px; padding: 6px 8px; }
-      .food-list { margin-left: 54px; }
-      .empty-food { margin-left: 54px; }
+      .food-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 12px 0 0; }
+      .food-chip { min-width: 0; min-height: 38px; justify-content: space-between; gap: 5px; padding: 5px 6px; font-size: 12px; }
+      .food-name { overflow-wrap: anywhere; }
+      .food-qty { padding: 3px 5px; font-size: 11px; }
+      .empty-food { margin: 12px 0 0; }
       [dir="rtl"] .food-list, [dir="rtl"] .empty-food { margin-right: 0; }
       .add-animal-mobile { display: inline-flex; }
       .note { margin-top: 14px; }
