@@ -54,6 +54,36 @@ test("rejects unsupported language and oversized batches", async () => {
   assert.equal(oversized.statusCode, 400);
 });
 
+test("returns translations for several target languages in one request", async () => {
+  const originalFetch = global.fetch;
+  const pairs = [];
+  global.fetch = async url => {
+    const parsed = new URL(url);
+    const pair = parsed.searchParams.get("langpair");
+    pairs.push(pair);
+    return {
+      ok: true,
+      async json() {
+        return { responseStatus: 200, responseData: { translatedText: `${pair}-Mango` } };
+      }
+    };
+  };
+  try {
+    const response = makeResponse();
+    await handler({ method: "POST", body: { targets: ["en", "ar", "bn", "hi"], texts: ["Mango"] } }, response);
+    assert.equal(response.statusCode, 200);
+    assert.deepEqual(response.body.translationsByTarget, {
+      en: ["Mango"],
+      ar: ["en|ar-Mango"],
+      bn: ["en|bn-Mango"],
+      hi: ["en|hi-Mango"]
+    });
+    assert.deepEqual(pairs.sort(), ["en|ar", "en|bn", "en|hi"]);
+  } finally {
+    global.fetch = originalFetch;
+  }
+});
+
 test("reports provider outages instead of returning untranslated success", async () => {
   const originalFetch = global.fetch;
   const originalError = console.error;

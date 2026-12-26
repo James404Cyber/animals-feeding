@@ -16,6 +16,6 @@ The first admin edit creates the shared `feedingSchedule` data from the sample r
 
 Open `index.html` in a browser to preview the sample plan and language selector. Firebase modules are loaded from Google's CDN after Firebase configuration is added. For Firebase authentication and database access, serve the page from an HTTPS host or a local web server.
 
-Known animal and food names are translated locally for English, Arabic, Bangla, and Hindi. Unknown custom names are sent to the free MyMemory translation service through the Vercel API route. The free service may be rate-limited or unavailable; when that happens, the app keeps the original name and shows an error. Only animal and food names are sent for translation.
+Known animal and food names are translated locally for English, Arabic, Bangla, and Hindi. When an admin saves a new or changed name, missing translations are generated through the free MyMemory service and saved with that animal or food item in Firebase. If the service is unavailable or rate-limited, saving is stopped so an incomplete set of translations is not stored; the admin can retry later. Once saved, all devices read the four translations from Firebase without calling the translation service. Legacy records without saved translations may still use the live translation fallback. Only animal and food names are sent for translation.
 
 Consult the responsible veterinarian before changing animal-specific portions.

@@ -60,15 +60,23 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: "Invalid JSON body" });
     }
   }
-  const { target, texts } = body || {};
-  if (!SUPPORTED_LANGUAGES.has(target) || !Array.isArray(texts) || texts.length < 1 || texts.length > MAX_TEXTS ||
+  const { target, targets, texts } = body || {};
+  const requestedTargets = Array.isArray(targets) ? targets : [target];
+  if (!requestedTargets.length || requestedTargets.length > SUPPORTED_LANGUAGES.size ||
+      new Set(requestedTargets).size !== requestedTargets.length ||
+      requestedTargets.some(language => !SUPPORTED_LANGUAGES.has(language)) ||
+      !Array.isArray(texts) || texts.length < 1 || texts.length > MAX_TEXTS ||
       texts.some(text => typeof text !== "string" || !text.trim() || text.length > MAX_TEXT_LENGTH)) {
     return res.status(400).json({ error: "Invalid target language or text list" });
   }
 
   try {
-    const translations = await Promise.all(texts.map(text => translateOne(text.trim(), target)));
-    return res.status(200).json({ translations });
+    const translationsByTarget = Object.fromEntries(await Promise.all(requestedTargets.map(async language => [
+      language,
+      await Promise.all(texts.map(text => translateOne(text.trim(), language)))
+    ])));
+    if (Array.isArray(targets)) return res.status(200).json({ translationsByTarget });
+    return res.status(200).json({ translations: translationsByTarget[target] });
   } catch (error) {
     console.error("Translation provider request failed:", error);
     return res.status(502).json({ error: "Translation service is unavailable or rate-limited" });

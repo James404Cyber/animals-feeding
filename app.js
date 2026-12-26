@@ -225,6 +225,7 @@ let selectedDay = (new Date().getDay() + 6) % 7;
 let editingAnimalId = null;
 let toastTimeout;
 let isAdmin = false;
+let isSaving = false;
 let databaseReady = false;
 let scheduleRef = null;
 let cloudSet = null;
@@ -246,14 +247,15 @@ const formatNumber = number => new Intl.NumberFormat(locale()).format(number);
 const currentDay = () => (new Date().getDay() + 6) % 7;
 const dayName = index => languages[language].dayNames[index];
 const animalCountLabel = count => count === 1 ? languages[language].animal : languages[language].animals;
-const localizedTerm = (group, value) =>
-  translatedNames.get(translationKey(language, value)) || localizedTerms[language][group].get(normalizeTerm(value)) || value;
+const localizedTerm = (group, value, translations = {}) =>
+  translations?.[language] || translatedNames.get(translationKey(language, value)) ||
+  localizedTerms[language][group].get(normalizeTerm(value)) || value;
 
 function updateEditorName(input, group) {
   const sourceName = input.dataset.sourceName || "";
   const previousDisplay = input.dataset.displayName ?? sourceName;
   if (input.value !== previousDisplay) return;
-  const displayName = localizedTerm(group, sourceName);
+  const displayName = localizedTerm(group, sourceName, JSON.parse(input.dataset.translations || "{}"));
   input.value = displayName;
   input.dataset.displayName = displayName;
 }
@@ -266,6 +268,10 @@ function refreshEditorNames() {
 
 function editorNameValue(input) {
   return input.value === input.dataset.displayName ? input.dataset.sourceName : input.value.trim();
+}
+
+function editorNameTranslations(input) {
+  return input.value === input.dataset.displayName ? JSON.parse(input.dataset.translations || "{}") : {};
 }
 
 function showToast(message) {
@@ -366,14 +372,14 @@ function render() {
     const emoji = ANIMAL_EMOJI[animal.name.toLocaleLowerCase()] || "🐾";
     const foods = animal.items.length
       ? `<div class="food-list">${animal.items.map(item => {
-          const foodName = localizedTerm("foodNames", item.name);
+          const foodName = localizedTerm("foodNames", item.name, item.translations);
           return `<span class="food-chip">${escapeHtml(foodName)} <span class="food-qty">${formatNumber(item.qty)} ${item.unit === "g" ? messages.grams : messages.pieces}</span></span>`;
         }).join("")}</div>`
       : `<div class="empty-food">${t("emptyFood")}</div>`;
     return `<article class="animal-card">
       <div class="animal-top">
         <div class="animal-name-wrap"><div class="animal-avatar" aria-hidden="true">${emoji}</div>
-          <div><h4 class="animal-name">${escapeHtml(localizedTerm("animalNames", animal.name))}</h4><div class="animal-meta">${dayName(selectedDay)} ${t("routineFor")}</div></div>
+          <div><h4 class="animal-name">${escapeHtml(localizedTerm("animalNames", animal.name, animal.translations))}</h4><div class="animal-meta">${dayName(selectedDay)} ${t("routineFor")}</div></div>
         </div>
         <div class="animal-name-wrap"><span class="animal-limit">${t("limitLabel")} ${formatNumber(animal.limit)} ${messages.grams}</span>
           ${isAdmin ? `<div class="card-actions">
@@ -390,9 +396,9 @@ async function requestNameTranslations() {
   const names = new Set();
   for (const day of schedule) {
     for (const animal of day.animals) {
-      if (animal.name) names.add(animal.name.trim());
+      if (animal.name && !animal.translations?.[target]) names.add(animal.name.trim());
       for (const item of animal.items) {
-        if (item.name) names.add(item.name.trim());
+        if (item.name && !item.translations?.[target]) names.add(item.name.trim());
       }
     }
   }
@@ -434,6 +440,60 @@ async function requestNameTranslations() {
   }
 }
 
+async function translateNamesForStorage(entries) {
+  const targets = Object.keys(languages);
+  const results = entries.map(entry => ({ translations: { ...entry.translations } }));
+  const pending = [];
+  const missingTargets = new Set();
+
+  entries.forEach((entry, index) => {
+    for (const target of targets) {
+      if (typeof results[index].translations[target] === "string" && results[index].translations[target].trim()) continue;
+      if (sourceLanguage(entry.name) === target) {
+        results[index].translations[target] = entry.name;
+        continue;
+      }
+      const known = localizedTerms[target][entry.group].get(normalizeTerm(entry.name)) ||
+        translatedNames.get(translationKey(target, entry.name));
+      if (known) {
+        results[index].translations[target] = known;
+        continue;
+      }
+      pending.push({ index, target, name: entry.name });
+      missingTargets.add(target);
+    }
+  });
+
+  if (!pending.length) return results.map(result => result.translations);
+  const names = [...new Set(pending.map(entry => entry.name))];
+  const translationsByName = new Map(names.map(name => [name, {}]));
+  for (let offset = 0; offset < names.length; offset += 5) {
+    const texts = names.slice(offset, offset + 5);
+    const response = await fetch("/api/translate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ targets: [...missingTargets], texts })
+    });
+    if (!response.ok) throw new Error(`Translation API returned ${response.status}`);
+    const result = await response.json();
+    for (const target of missingTargets) {
+      const translations = result.translationsByTarget?.[target];
+      if (!Array.isArray(translations) || translations.length !== texts.length ||
+          translations.some(text => typeof text !== "string" || !text.trim())) {
+        throw new Error(`Translation API returned invalid ${target} translations`);
+      }
+      texts.forEach((name, index) => {
+        translationsByName.get(name)[target] = translations[index];
+      });
+    }
+  }
+
+  for (const entry of pending) {
+    results[entry.index].translations[entry.target] = translationsByName.get(entry.name)[entry.target];
+  }
+  return results.map(result => result.translations);
+}
+
 function addFoodRow(item = {}) {
   const row = document.createElement("div");
   row.className = "food-row";
@@ -444,6 +504,7 @@ function addFoodRow(item = {}) {
   const foodName = row.querySelector(".food-name");
   foodName.dataset.sourceName = item.name || "";
   foodName.dataset.displayName = item.name || "";
+  foodName.dataset.translations = JSON.stringify(item.translations || {});
   updateEditorName(foodName, "foodNames");
   row.querySelector(".food-unit").value = item.unit === "pcs" ? "pcs" : "g";
   foodRows.append(row);
@@ -457,6 +518,7 @@ function openEditor(animal = null) {
   const animalName = $("animalName");
   animalName.dataset.sourceName = animal?.name || "";
   animalName.dataset.displayName = animal?.name || "";
+  animalName.dataset.translations = JSON.stringify(animal?.translations || {});
   animalName.value = animal?.name || "";
   updateEditorName(animalName, "animalNames");
   $("dailyLimit").value = animal?.limit ?? "";
@@ -513,18 +575,23 @@ $("closeDialogButton").addEventListener("click", () => dialog.close());
 $("cancelDialogButton").addEventListener("click", () => dialog.close());
 $("closeLoginButton").addEventListener("click", () => loginDialog.close());
 $("cancelLoginButton").addEventListener("click", () => loginDialog.close());
-animalForm.addEventListener("submit", event => {
+animalForm.addEventListener("submit", async event => {
   event.preventDefault();
-  if (!isAdmin || !animalForm.reportValidity()) return;
-  const name = editorNameValue($("animalName"));
+  if (!isAdmin || isSaving || !animalForm.reportValidity()) return;
+  const animalNameInput = $("animalName");
+  const name = editorNameValue(animalNameInput);
   const limit = Number($("dailyLimit").value);
   const rows = [...foodRows.querySelectorAll(".food-row")];
-  const items = rows.map(row => ({
-    id: newId(),
-    name: editorNameValue(row.querySelector(".food-name")),
-    qty: Number(row.querySelector(".food-qty-input").value),
-    unit: row.querySelector(".food-unit").value
-  })).filter(item => item.name && Number.isFinite(item.qty) && item.qty > 0);
+  const items = rows.map(row => {
+    const nameInput = row.querySelector(".food-name");
+    return {
+      id: newId(),
+      name: editorNameValue(nameInput),
+      translations: editorNameTranslations(nameInput),
+      qty: Number(row.querySelector(".food-qty-input").value),
+      unit: row.querySelector(".food-unit").value
+    };
+  }).filter(item => item.name && Number.isFinite(item.qty) && item.qty > 0);
   if (!name || !Number.isInteger(limit) || limit < 1) {
     showToast(t("invalidAnimal"));
     return;
@@ -537,16 +604,34 @@ animalForm.addEventListener("submit", event => {
     showToast(t("invalidFood"));
     return;
   }
-  const wasEditing = Boolean(editingAnimalId);
-  const dayAnimals = schedule[selectedDay].animals;
-  if (editingAnimalId) {
-    const index = dayAnimals.findIndex(animal => animal.id === editingAnimalId);
-    if (index !== -1) dayAnimals[index] = { ...dayAnimals[index], name, limit, items };
-  } else {
-    dayAnimals.push({ id: newId(), name, limit, items });
+  isSaving = true;
+  $("saveButton").disabled = true;
+  try {
+    const translations = await translateNamesForStorage([
+      { name, group: "animalNames", translations: editorNameTranslations(animalNameInput) },
+      ...items.map(item => ({ name: item.name, group: "foodNames", translations: item.translations }))
+    ]);
+    const animalTranslations = translations[0];
+    items.forEach((item, index) => {
+      item.translations = translations[index + 1];
+    });
+    const wasEditing = Boolean(editingAnimalId);
+    const dayAnimals = schedule[selectedDay].animals;
+    if (editingAnimalId) {
+      const index = dayAnimals.findIndex(animal => animal.id === editingAnimalId);
+      if (index !== -1) dayAnimals[index] = { ...dayAnimals[index], name, translations: animalTranslations, limit, items };
+    } else {
+      dayAnimals.push({ id: newId(), name, translations: animalTranslations, limit, items });
+    }
+    dialog.close();
+    await saveSchedule(wasEditing ? t("saved") : t("added"));
+  } catch (error) {
+    console.error("Could not translate names before saving:", error);
+    showToast(t("translationError"));
+  } finally {
+    isSaving = false;
+    $("saveButton").disabled = false;
   }
-  dialog.close();
-  void saveSchedule(wasEditing ? t("saved") : t("added"));
 });
 
 $("authButton").addEventListener("click", async () => {
