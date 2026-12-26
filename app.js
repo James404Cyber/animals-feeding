@@ -28,7 +28,7 @@ const languages = {
       tortoise: "Tortoise", lemur: "Lemur", chimpanzee: "Chimpanzee", squirrel: "Squirrel",
       baboon: "Baboon", "baboon(small)": "Baboon (small)", "baboon (small)": "Baboon (small)", vervet: "Vervet"
     },
-    foodNames: { "আপেল": "Apple", "নাশপাতি": "Pear", "বাঁশপাতা": "Bamboo leaves", "কলা": "Banana", "সেদ্ধ ডিম": "Boiled egg", "মিষ্টি আলু": "Sweet potato", "গাজর": "Carrot", "কুমড়ার বিচি": "Pumpkin seeds", "পেঁপে": "Papaya", "কাঠবাদাম": "Almonds", "শাকপাতা": "Leafy greens", "লেটুস পাতা": "Lettuce", "ক্যাকটাস": "Cactus", "ডিম": "Egg", "বিটরুট": "Beetroot", "পাতা": "Leaves", "আলু": "Potato", "শসা": "Cucumber" }
+    foodNames: { "আপেল": "Apple", "নাশপাতি": "Pear", "বাঁশপাতা": "Bamboo leaves", "কলা": "Banana", "সেদ্ধ ডিম": "Boiled egg", "মিষ্টি আলু": "Sweet potato", "গাজর": "Carrot", "কুমড়ার বিচি": "Pumpkin seeds", "পেঁপে": "Papaya", "কাঠবাদাম": "Almonds", "শাকপাতা": "Leafy greens", "লেটুস পাতা": "Lettuce", "ক্যাকটাস": "Cactus", "ডিম": "Egg", "বিটরুট": "Beetroot", "পাতা": "Leaves", "আলু": "Potato", "শসা": "Cucumber", "আম": "Mango", mango: "Mango", mangoes: "Mangoes" }
   },
   bn: {
     brand: "প্রাণী খাদ্য রুটিন", brandSub: "সাপ্তাহিক ফিডিং প্ল্যান", eyebrow: "প্রাণীর যত্ন · সাপ্তাহিক পরিকল্পনা",
@@ -66,7 +66,8 @@ const languages = {
       "sweet potato": "মিষ্টি আলু", carrot: "গাজর", carrots: "গাজর", "pumpkin seeds": "কুমড়ার বিচি",
       papaya: "পেঁপে", almonds: "কাঠবাদাম", "leafy greens": "শাকপাতা", lettuce: "লেটুস পাতা",
       cactus: "ক্যাকটাস", egg: "ডিম", eggs: "ডিম", beetroot: "বিটরুট", beetroots: "বিটরুট",
-      leaf: "পাতা", leaves: "পাতা", potato: "আলু", cucumber: "শসা", kosa: "কোসা"
+      leaf: "পাতা", leaves: "পাতা", potato: "আলু", cucumber: "শসা", kosa: "কোসা",
+      "আম": "আম", mango: "আম", mangoes: "আম"
     }
   },
   ar: {
@@ -104,7 +105,7 @@ const languages = {
       "sweet potato": "بطاطا حلوة", carrot: "جزر", carrots: "جزر", "pumpkin seeds": "بذور اليقطين",
       papaya: "بابايا", almonds: "لوز", "leafy greens": "خضروات ورقية", lettuce: "خس", cactus: "صبار",
       egg: "بيض", eggs: "بيض", beetroot: "شمندر", beetroots: "شمندر", leaf: "ورقة", leaves: "أوراق",
-      potato: "بطاطس", cucumber: "خيار", kosa: "كوسا"
+      potato: "بطاطس", cucumber: "خيار", kosa: "كوسا", "আম": "مانجو", mango: "مانجو", mangoes: "مانجو"
     }
   },
   hi: {
@@ -142,7 +143,8 @@ const languages = {
       "sweet potato": "शकरकंद", carrot: "गाजर", carrots: "गाजर", "pumpkin seeds": "कद्दू के बीज",
       papaya: "पपीता", almonds: "बादाम", "leafy greens": "हरी पत्तेदार सब्ज़ियाँ", lettuce: "सलाद पत्ता",
       cactus: "कैक्टस", egg: "अंडा", eggs: "अंडे", beetroot: "चुकंदर", beetroots: "चुकंदर",
-      leaf: "पत्ता", leaves: "पत्ते", potato: "आलू", cucumber: "खीरा", kosa: "कोसा"
+      leaf: "पत्ता", leaves: "पत्ते", potato: "आलू", cucumber: "खीरा", kosa: "कोसा",
+      "আম": "आम", mango: "आम", mangoes: "आम"
     }
   }
 };
