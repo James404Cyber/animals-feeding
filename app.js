@@ -13,6 +13,7 @@ const languages = {
     limitPlaceholder: "e.g. 700", limitHint: "The total daily limit set for this animal.", addItem: "Add item",
     cancel: "Cancel", save: "Save", close: "Close", adminLogin: "Admin login",
     loginHint: "Sign in with the admin account configured for this app.", email: "Email", password: "Password",
+    rememberLogin: "Keep me signed in on this device",
     signIn: "Sign in", signOut: "Sign out", edit: "Edit", delete: "Delete", noRoutine: "No routine has been added for this day yet.",
     addFood: "Add food item", foodName: "Food name", quantity: "Quantity", unit: "Unit", removeItem: "Remove item",
     pieces: "pcs", routineFor: "feeding routine", limitLabel: "Limit", emptyFood: "No food items have been added yet.",
@@ -45,6 +46,7 @@ const languages = {
     limitPlaceholder: "যেমন: 700", limitHint: "এটি প্রাণীটির জন্য নির্ধারিত দৈনিক মোট সীমা।", addItem: "আইটেম যোগ করুন",
     cancel: "বাতিল", save: "সেভ করুন", close: "বন্ধ করুন", adminLogin: "অ্যাডমিন লগইন",
     loginHint: "এই অ্যাপের জন্য নির্ধারিত অ্যাডমিন অ্যাকাউন্ট দিয়ে লগইন করুন।", email: "ইমেইল", password: "পাসওয়ার্ড",
+    rememberLogin: "এই ডিভাইসে লগইন রাখা",
     signIn: "লগইন", signOut: "লগআউট", edit: "সম্পাদনা", delete: "মুছুন", noRoutine: "এই দিনের জন্য এখনো কোনো রুটিন নেই।",
     addFood: "খাবারের আইটেম যোগ করুন", foodName: "খাবারের নাম", quantity: "পরিমাণ", unit: "একক", removeItem: "আইটেম মুছুন",
     pieces: "টি", routineFor: "দিনের খাবারের রুটিন", limitLabel: "সীমা", emptyFood: "এখনো কোনো খাবারের আইটেম যোগ করা হয়নি।",
@@ -86,6 +88,7 @@ const languages = {
     limitPlaceholder: "مثال: 700", limitHint: "إجمالي الحد اليومي المحدد لهذا الحيوان.", addItem: "إضافة صنف",
     cancel: "إلغاء", save: "حفظ", close: "إغلاق", adminLogin: "دخول المسؤول",
     loginHint: "سجّل الدخول بحساب المسؤول المُعدّ لهذا التطبيق.", email: "البريد الإلكتروني", password: "كلمة المرور",
+    rememberLogin: "إبقائي مسجّل الدخول على هذا الجهاز",
     signIn: "تسجيل الدخول", signOut: "تسجيل الخروج", edit: "تعديل", delete: "حذف", noRoutine: "لم تتم إضافة خطة لهذا اليوم بعد.",
     addFood: "إضافة صنف طعام", foodName: "اسم الطعام", quantity: "الكمية", unit: "الوحدة", removeItem: "حذف الصنف",
     pieces: "قطعة", routineFor: "خطة إطعام", limitLabel: "الحد", emptyFood: "لم تتم إضافة أصناف طعام بعد.",
@@ -125,6 +128,7 @@ const languages = {
     limitPlaceholder: "उदा. 700", limitHint: "इस पशु के लिए निर्धारित कुल दैनिक सीमा।", addItem: "सामग्री जोड़ें",
     cancel: "रद्द करें", save: "सहेजें", close: "बंद करें", adminLogin: "एडमिन लॉगिन",
     loginHint: "इस ऐप के लिए कॉन्फ़िगर किए गए एडमिन खाते से साइन इन करें।", email: "ईमेल", password: "पासवर्ड",
+    rememberLogin: "इस डिवाइस पर मुझे साइन इन रखें",
     signIn: "साइन इन", signOut: "साइन आउट", edit: "बदलें", delete: "हटाएँ", noRoutine: "इस दिन के लिए अभी कोई दिनचर्या नहीं है।",
     addFood: "खाद्य सामग्री जोड़ें", foodName: "खाने का नाम", quantity: "मात्रा", unit: "इकाई", removeItem: "सामग्री हटाएँ",
     pieces: "पीस", routineFor: "का भोजन", limitLabel: "सीमा", emptyFood: "अभी कोई खाद्य सामग्री नहीं जोड़ी गई है।",
@@ -232,6 +236,9 @@ let cloudSet = null;
 let auth = null;
 let signIn = null;
 let signOut = null;
+let setAuthPersistence = null;
+let localAuthPersistence = null;
+let sessionAuthPersistence = null;
 
 const $ = id => document.getElementById(id);
 const weekStrip = $("weekStrip");
@@ -650,6 +657,10 @@ $("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
   if (!databaseReady) return;
   try {
+    await setAuthPersistence(
+      auth,
+      $("rememberLogin").checked ? localAuthPersistence : sessionAuthPersistence
+    );
     await signIn(auth, $("adminEmail").value.trim(), $("adminPassword").value);
     loginDialog.close();
     $("loginForm").reset();
@@ -683,6 +694,9 @@ async function connectFirebase() {
     auth = authSdk.getAuth(app);
     signIn = authSdk.signInWithEmailAndPassword;
     signOut = authSdk.signOut;
+    setAuthPersistence = authSdk.setPersistence;
+    localAuthPersistence = authSdk.browserLocalPersistence;
+    sessionAuthPersistence = authSdk.browserSessionPersistence;
     scheduleRef = databaseSdk.ref(database, "feedingSchedule");
     cloudSet = databaseSdk.set;
     databaseReady = true;
