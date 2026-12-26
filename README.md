@@ -1,6 +1,6 @@
 # Animal Feeding Routine
 
-A responsive weekly feeding planner with English, Arabic, Bangla, and Hindi interfaces. English is the default; each device remembers its own language. Feeding plans are shared live through Firebase Realtime Database, and only the configured admin can change them.
+A responsive weekly feeding planner with separate morning and afternoon plans, plus English, Arabic, Bangla, and Hindi interfaces. English is the default; each device remembers its own language. Feeding plans are shared live through Firebase Realtime Database, and only the configured admin can change them.
 
 ## Firebase setup
 
@@ -10,7 +10,7 @@ A responsive weekly feeding planner with English, Arabic, Bangla, and Hindi inte
 4. In Firebase Realtime Database **Rules**, publish the contents of `database.rules.json` after replacing `admin@example.com` with the same admin email. The rules allow public reads so devices can view the plan, but only that authenticated email can write.
 5. Host the site over HTTPS (for example, GitHub Pages). All devices opening the site will receive database changes in real time. Use the language selector to change the language on each device. Admin sign-in can be kept on the current device using Firebase Auth persistence; the app never stores the password.
 
-The first admin edit creates the shared `feedingSchedule` data from the sample routines. Until Firebase is configured, the app shows sample data in read-only mode. Do not put service-account keys or other private credentials in the client; Firebase web-app configuration is public, and database rules enforce write access.
+The first admin edit creates the shared `feedingSchedule` data from the sample routines. Existing weekly schedule data is shown in both the morning and afternoon plans when the app is upgraded; subsequent edits are saved independently for each feeding time. Until Firebase is configured, the app shows sample data in read-only mode. Do not put service-account keys or other private credentials in the client; Firebase web-app configuration is public, and database rules enforce write access.
 
 ## Local preview
 

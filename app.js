@@ -3,7 +3,7 @@ const languages = {
     brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "ANIMAL CARE · WEEKLY PLANNER",
     pageTitle: "Feeding routine", subtitle: "Keep each day's food and portions organized in one place.",
     weeklySummary: "Weekly summary", animalEntries: "Weekly animal entries", foodItems: "Food items", weeklyRoutine: "Weekly routine", daysUnit: "days", language: "Language",
-    plannerTitle: "Weekly feeding plan", plannerHint: "Choose a day to see animals and food portions", addAnimal: "Add animal",
+    plannerTitle: "Weekly feeding plan", plannerHint: "Choose a feeding time and day to see animals and food portions", morning: "Morning", afternoon: "Afternoon", feedingTime: "Feeding time", addAnimal: "Add animal",
     daysOfWeek: "Days of the week", animals: "animals", animal: "animal", dailyLimit: "Daily limit", dailyLimitSummary: "Each animal has its own daily limit.", grams: "g",
     storageLabel: "Shared database:", syncLoading: "Connecting to shared feeding plan…", syncReady: "Live shared plan. Changes sync across devices.",
     syncDemo: "Firebase is not configured. Add your project settings to enable shared data and admin access.",
@@ -17,7 +17,7 @@ const languages = {
     showPassword: "Show password", hidePassword: "Hide password",
     signIn: "Sign in", signOut: "Sign out", edit: "Edit", delete: "Delete", noRoutine: "No routine has been added for this day yet.",
     addFood: "Add food item", foodName: "Food name", quantity: "Quantity", unit: "Unit", removeItem: "Remove item",
-    pieces: "pcs", routineFor: "feeding routine", limitLabel: "Limit", emptyFood: "No food items have been added yet.",
+    pieces: "pcs", routineFor: "feeding routine", morningRoutine: "morning feeding routine", afternoonRoutine: "afternoon feeding routine", limitLabel: "Limit", emptyFood: "No food items have been added yet.",
     addTitle: "Add animal", editTitle: "Edit routine", createFor: "Create a feeding plan for", editFor: "Feeding plan for",
     deleteConfirm: "Delete the feeding routine for", saveError: "Could not save changes to the shared database.",
     invalidAnimal: "Enter an animal name and a valid daily limit.", invalidFood: "Enter a valid name and quantity for each food item.",
@@ -37,7 +37,7 @@ const languages = {
     brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "প্রাণীর যত্ন · সাপ্তাহিক পরিকল্পনা",
     pageTitle: "খাবারের রুটিন", subtitle: "প্রতিদিনের খাবার ও পরিমাণ এক জায়গায় গুছিয়ে রাখুন।",
     weeklySummary: "সাপ্তাহিক সারাংশ", animalEntries: "সাপ্তাহিক প্রাণী এন্ট্রি", foodItems: "খাবারের আইটেম", weeklyRoutine: "সাপ্তাহিক রুটিন", daysUnit: "দিন", language: "ভাষা",
-    plannerTitle: "সাপ্তাহিক খাবারের তালিকা", plannerHint: "দিন নির্বাচন করে প্রাণী ও খাবারের পরিমাণ দেখুন", addAnimal: "প্রাণী যোগ করুন",
+    plannerTitle: "সাপ্তাহিক খাবারের তালিকা", plannerHint: "খাবারের সময় ও দিন নির্বাচন করে প্রাণী ও খাবারের পরিমাণ দেখুন", morning: "সকাল", afternoon: "বিকাল", feedingTime: "খাবারের সময়", addAnimal: "প্রাণী যোগ করুন",
     daysOfWeek: "সপ্তাহের দিন", animals: "টি প্রাণী", animal: "টি প্রাণী", dailyLimit: "দৈনিক সীমা", dailyLimitSummary: "প্রতিটি প্রাণীর জন্য আলাদা দৈনিক সীমা নির্ধারিত।", grams: "গ্রাম",
     storageLabel: "শেয়ার করা ডেটাবেস:", syncLoading: "শেয়ার করা খাবারের তালিকার সাথে সংযোগ হচ্ছে…", syncReady: "লাইভ শেয়ার করা তালিকা। পরিবর্তন সব ডিভাইসে সিঙ্ক হবে।",
     syncDemo: "Firebase সেটআপ করা নেই। শেয়ার করা ডেটা ও অ্যাডমিন অ্যাক্সেস চালু করতে প্রজেক্ট সেটিংস যোগ করুন।",
@@ -51,7 +51,7 @@ const languages = {
     showPassword: "পাসওয়ার্ড দেখান", hidePassword: "পাসওয়ার্ড লুকান",
     signIn: "লগইন", signOut: "লগআউট", edit: "সম্পাদনা", delete: "মুছুন", noRoutine: "এই দিনের জন্য এখনো কোনো রুটিন নেই।",
     addFood: "খাবারের আইটেম যোগ করুন", foodName: "খাবারের নাম", quantity: "পরিমাণ", unit: "একক", removeItem: "আইটেম মুছুন",
-    pieces: "টি", routineFor: "দিনের খাবারের রুটিন", limitLabel: "সীমা", emptyFood: "এখনো কোনো খাবারের আইটেম যোগ করা হয়নি।",
+    pieces: "টি", routineFor: "দিনের খাবারের রুটিন", morningRoutine: "সকালের খাবারের রুটিন", afternoonRoutine: "বিকালের খাবারের রুটিন", limitLabel: "সীমা", emptyFood: "এখনো কোনো খাবারের আইটেম যোগ করা হয়নি।",
     addTitle: "প্রাণী যোগ করুন", editTitle: "রুটিন সম্পাদনা", createFor: "এই দিনের খাবারের রুটিন তৈরি করুন:", editFor: "এই দিনের খাবারের তালিকা:",
     deleteConfirm: "এর খাবারের রুটিন মুছে ফেলবেন:", saveError: "শেয়ার করা ডেটাবেসে পরিবর্তন সেভ করা যায়নি।",
     invalidAnimal: "প্রাণীর নাম ও সঠিক দৈনিক সীমা দিন।", invalidFood: "প্রতিটি খাবারের সঠিক নাম ও পরিমাণ দিন.",
@@ -80,7 +80,7 @@ const languages = {
     brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "رعاية الحيوانات · مخطط أسبوعي",
     pageTitle: "روتين الإطعام", subtitle: "نظّم طعام كل يوم وكمياته في مكان واحد.",
     weeklySummary: "ملخص الأسبوع", animalEntries: "سجلات الحيوانات الأسبوعية", foodItems: "أصناف الطعام", weeklyRoutine: "الروتين الأسبوعي", daysUnit: "أيام", language: "اللغة",
-    plannerTitle: "خطة الإطعام الأسبوعية", plannerHint: "اختر يوماً لعرض الحيوانات وكميات الطعام", addAnimal: "إضافة حيوان",
+    plannerTitle: "خطة الإطعام الأسبوعية", plannerHint: "اختر وقت الإطعام واليوم لعرض الحيوانات وكميات الطعام", morning: "الصباح", afternoon: "بعد الظهر", feedingTime: "وقت الإطعام", addAnimal: "إضافة حيوان",
     daysOfWeek: "أيام الأسبوع", animals: "حيوانات", animal: "حيوان", dailyLimit: "الحد اليومي", dailyLimitSummary: "لكل حيوان حد يومي خاص به.", grams: "غ",
     storageLabel: "قاعدة البيانات المشتركة:", syncLoading: "جارٍ الاتصال بخطة الإطعام المشتركة…", syncReady: "الخطة المشتركة مباشرة. تتم مزامنة التغييرات بين الأجهزة.",
     syncDemo: "لم يتم إعداد Firebase. أضف إعدادات المشروع لتفعيل البيانات المشتركة ووصول المسؤول.",
@@ -94,7 +94,7 @@ const languages = {
     showPassword: "إظهار كلمة المرور", hidePassword: "إخفاء كلمة المرور",
     signIn: "تسجيل الدخول", signOut: "تسجيل الخروج", edit: "تعديل", delete: "حذف", noRoutine: "لم تتم إضافة خطة لهذا اليوم بعد.",
     addFood: "إضافة صنف طعام", foodName: "اسم الطعام", quantity: "الكمية", unit: "الوحدة", removeItem: "حذف الصنف",
-    pieces: "قطعة", routineFor: "خطة إطعام", limitLabel: "الحد", emptyFood: "لم تتم إضافة أصناف طعام بعد.",
+    pieces: "قطعة", routineFor: "خطة إطعام", morningRoutine: "روتين الإطعام الصباحي", afternoonRoutine: "روتين الإطعام بعد الظهر", limitLabel: "الحد", emptyFood: "لم تتم إضافة أصناف طعام بعد.",
     addTitle: "إضافة حيوان", editTitle: "تعديل الخطة", createFor: "إنشاء خطة إطعام لهذا اليوم:", editFor: "خطة الإطعام لهذا اليوم:",
     deleteConfirm: "هل تريد حذف خطة الإطعام لـ", saveError: "تعذر حفظ التغييرات في قاعدة البيانات المشتركة.",
     invalidAnimal: "أدخل اسم الحيوان والحد اليومي الصحيح.", invalidFood: "أدخل اسماً وكمية صحيحين لكل صنف طعام.",
@@ -121,7 +121,7 @@ const languages = {
     brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "पशु देखभाल · साप्ताहिक योजनाकार",
     pageTitle: "भोजन दिनचर्या", subtitle: "हर दिन का भोजन और मात्रा एक ही जगह व्यवस्थित रखें।",
     weeklySummary: "साप्ताहिक सारांश", animalEntries: "साप्ताहिक पशु प्रविष्टियाँ", foodItems: "खाद्य सामग्री", weeklyRoutine: "साप्ताहिक दिनचर्या", daysUnit: "दिन", language: "भाषा",
-    plannerTitle: "साप्ताहिक भोजन योजना", plannerHint: "पशु और भोजन की मात्रा देखने के लिए दिन चुनें", addAnimal: "पशु जोड़ें",
+    plannerTitle: "साप्ताहिक भोजन योजना", plannerHint: "पशु और भोजन की मात्रा देखने के लिए भोजन का समय और दिन चुनें", morning: "सुबह", afternoon: "दोपहर", feedingTime: "भोजन का समय", addAnimal: "पशु जोड़ें",
     daysOfWeek: "सप्ताह के दिन", animals: "पशु", animal: "पशु", dailyLimit: "दैनिक सीमा", dailyLimitSummary: "हर पशु की अपनी दैनिक सीमा है।", grams: "ग्रा",
     storageLabel: "साझा डेटाबेस:", syncLoading: "साझा भोजन योजना से जुड़ रहे हैं…", syncReady: "लाइव साझा योजना। बदलाव सभी डिवाइस पर सिंक होंगे।",
     syncDemo: "Firebase कॉन्फ़िगर नहीं है। साझा डेटा और एडमिन पहुँच के लिए प्रोजेक्ट सेटिंग जोड़ें।",
@@ -135,7 +135,7 @@ const languages = {
     showPassword: "पासवर्ड दिखाएँ", hidePassword: "पासवर्ड छिपाएँ",
     signIn: "साइन इन", signOut: "साइन आउट", edit: "बदलें", delete: "हटाएँ", noRoutine: "इस दिन के लिए अभी कोई दिनचर्या नहीं है।",
     addFood: "खाद्य सामग्री जोड़ें", foodName: "खाने का नाम", quantity: "मात्रा", unit: "इकाई", removeItem: "सामग्री हटाएँ",
-    pieces: "पीस", routineFor: "का भोजन", limitLabel: "सीमा", emptyFood: "अभी कोई खाद्य सामग्री नहीं जोड़ी गई है।",
+    pieces: "पीस", routineFor: "का भोजन", morningRoutine: "सुबह की भोजन दिनचर्या", afternoonRoutine: "दोपहर की भोजन दिनचर्या", limitLabel: "सीमा", emptyFood: "अभी कोई खाद्य सामग्री नहीं जोड़ी गई है।",
     addTitle: "पशु जोड़ें", editTitle: "दिनचर्या बदलें", createFor: "इस दिन की भोजन योजना बनाएँ:", editFor: "इस दिन की भोजन योजना:",
     deleteConfirm: "की भोजन दिनचर्या हटाएँ:", saveError: "साझा डेटाबेस में बदलाव सहेजे नहीं जा सके।",
     invalidAnimal: "पशु का नाम और सही दैनिक सीमा दर्ज करें।", invalidFood: "हर खाद्य सामग्री का सही नाम और मात्रा दर्ज करें।",
@@ -213,9 +213,18 @@ const makeSchedule = () => demoSchedule.map((day, dayIndex) => ({
     items: animal.items.map((item, itemIndex) => ({ ...item, id: `demo-food-${dayIndex}-${animalIndex}-${itemIndex}` }))
   }))
 }));
+const makeSchedules = () => {
+  const morning = makeSchedule();
+  return { morning, afternoon: clone(morning) };
+};
 const isValidSchedule = value => Array.isArray(value) && value.length === 7 &&
   value.every(day => day && Array.isArray(day.animals) &&
     day.animals.every(animal => animal && typeof animal.name === "string" && Array.isArray(animal.items)));
+const isValidSchedules = value => isValidSchedule(value) ||
+  Boolean(value && isValidSchedule(value.morning) && isValidSchedule(value.afternoon));
+const normalizeSchedules = value => isValidSchedule(value)
+  ? { morning: value, afternoon: clone(value) }
+  : { morning: value.morning, afternoon: value.afternoon };
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[char]);
@@ -227,8 +236,10 @@ try {
   console.error("Could not read the saved language preference:", error);
 }
 if (!languages[language]) language = "en";
-let schedule = makeSchedule();
-let lastSyncedSchedule = clone(schedule);
+let schedules = makeSchedules();
+let selectedMeal = "morning";
+let schedule = schedules[selectedMeal];
+let lastSyncedSchedule = clone(schedules);
 let selectedDay = (new Date().getDay() + 6) % 7;
 let editingAnimalId = null;
 let toastTimeout;
@@ -246,6 +257,7 @@ let sessionAuthPersistence = null;
 
 const $ = id => document.getElementById(id);
 const weekStrip = $("weekStrip");
+const mealSwitch = $("mealSwitch");
 const animalList = $("animalList");
 const dialog = $("animalDialog");
 const loginDialog = $("loginDialog");
@@ -379,6 +391,11 @@ function setLanguage(nextLanguage) {
 function render() {
   const messages = languages[language];
   void requestNameTranslations();
+  mealSwitch.querySelectorAll("[data-meal]").forEach(button => {
+    const active = button.dataset.meal === selectedMeal;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
   weekStrip.innerHTML = DAYS.map((day, index) => {
     const isToday = index === currentDay();
     return `<button class="day-button${index === selectedDay ? " active" : ""}${isToday ? " today" : ""}" type="button" role="tab" aria-selected="${index === selectedDay}" data-day="${index}">
@@ -409,7 +426,7 @@ function render() {
     return `<article class="animal-card">
       <div class="animal-top">
         <div class="animal-name-wrap"><div class="animal-avatar" aria-hidden="true">${emoji}</div>
-          <div><h4 class="animal-name">${escapeHtml(localizedTerm("animalNames", animal.name, animal.translations))}</h4><div class="animal-meta">${dayName(selectedDay)} ${t("routineFor")}</div></div>
+          <div><h4 class="animal-name">${escapeHtml(localizedTerm("animalNames", animal.name, animal.translations))}</h4><div class="animal-meta">${dayName(selectedDay)} ${t(`${selectedMeal}Routine`)}</div></div>
         </div>
         <div class="animal-name-wrap"><span class="animal-limit">${t("limitLabel")} ${formatNumber(animal.limit)} ${messages.grams}</span>
           ${isAdmin ? `<div class="card-actions">
@@ -561,18 +578,27 @@ function openEditor(animal = null) {
 async function saveSchedule(message) {
   if (!isAdmin || !scheduleRef || !cloudSet) return;
   try {
-    await cloudSet(scheduleRef, schedule);
-    lastSyncedSchedule = clone(schedule);
+    schedules[selectedMeal] = schedule;
+    await cloudSet(scheduleRef, schedules);
+    lastSyncedSchedule = clone(schedules);
     render();
     showToast(message);
   } catch (error) {
     console.error("Could not save the shared feeding plan:", error);
-    schedule = clone(lastSyncedSchedule);
+    schedules = clone(lastSyncedSchedule);
+    schedule = schedules[selectedMeal];
     render();
     showToast(t("saveError"));
   }
 }
 
+mealSwitch.addEventListener("click", event => {
+  const button = event.target.closest("[data-meal]");
+  if (!button || !schedules[button.dataset.meal]) return;
+  selectedMeal = button.dataset.meal;
+  schedule = schedules[selectedMeal];
+  render();
+});
 weekStrip.addEventListener("click", event => {
   const button = event.target.closest("[data-day]");
   if (!button) return;
@@ -746,16 +772,17 @@ async function connectFirebase() {
     databaseSdk.onValue(scheduleRef, snapshot => {
       const remoteSchedule = snapshot.val();
       if (remoteSchedule !== null) {
-        if (!isValidSchedule(remoteSchedule)) {
+        if (!isValidSchedules(remoteSchedule)) {
           console.error("The shared feeding plan has an invalid format.");
           setSyncMessage("syncError", true);
           return;
         }
-        schedule = remoteSchedule;
+        schedules = normalizeSchedules(remoteSchedule);
       } else {
-        schedule = makeSchedule();
+        schedules = makeSchedules();
       }
-      lastSyncedSchedule = clone(schedule);
+      schedule = schedules[selectedMeal];
+      lastSyncedSchedule = clone(schedules);
       render();
       setSyncMessage("syncReady");
     }, error => {

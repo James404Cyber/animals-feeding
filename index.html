@@ -193,6 +193,38 @@
     }
     .planner-head h2 { margin: 0; font-size: 21px; letter-spacing: -.6px; }
     .planner-head p { margin: 4px 0 0; color: #8390a1; font-size: 12px; }
+    .meal-switch-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 0 26px 14px;
+      background: #e1ebff;
+    }
+    .meal-switch-label { color: #536780; font-size: 11px; font-weight: 750; }
+    .meal-switch {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      background: #d4e1f5;
+      border: 1px solid #c8d7ec;
+      border-radius: 12px;
+    }
+    .meal-switch button {
+      min-height: 34px;
+      padding: 6px 14px;
+      color: #425a75;
+      background: transparent;
+      border: 0;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 750;
+    }
+    .meal-switch button.active {
+      color: white;
+      background: linear-gradient(135deg, #16856b, #20a282);
+      box-shadow: 0 4px 10px rgb(22 133 107 / 20%);
+    }
     .week-strip {
       display: grid;
       grid-template-columns: repeat(7, minmax(70px, 1fr));
@@ -451,6 +483,9 @@
       .planner-head h2 { font-size: 17px; }
       .planner-head p { max-width: 220px; }
       #addAnimalButton { display: none; }
+      .meal-switch-wrap { align-items: stretch; flex-direction: column; gap: 5px; padding: 0 14px 12px; }
+      .meal-switch { width: 100%; }
+      .meal-switch button { flex: 1; }
       .week-strip { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; padding: 0 10px 14px; overflow-x: hidden; }
       .day-button { min-width: 0; min-height: 68px; padding: 8px 2px; border-radius: 13px; }
       .day-short { font-size: 9px; overflow-wrap: anywhere; }
@@ -548,6 +583,13 @@
             <p data-i18n="plannerHint">Choose a day to see animals and food portions</p>
           </div>
           <button class="button primary" id="addAnimalButton" type="button"><span aria-hidden="true">＋</span><span data-i18n="addAnimal">Add animal</span></button>
+        </div>
+        <div class="meal-switch-wrap">
+          <span class="meal-switch-label" data-i18n="feedingTime">Feeding time</span>
+          <div class="meal-switch" id="mealSwitch" role="group" aria-label="Feeding time" data-i18n-aria="feedingTime">
+            <button type="button" data-meal="morning" aria-pressed="true" class="active" data-i18n="morning">Morning</button>
+            <button type="button" data-meal="afternoon" aria-pressed="false" data-i18n="afternoon">Afternoon</button>
+          </div>
         </div>
         <div class="week-strip" id="weekStrip" role="tablist" aria-label="Days of the week" data-i18n-aria="daysOfWeek"></div>
         <div class="day-body">
