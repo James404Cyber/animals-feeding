@@ -21,6 +21,7 @@ const languages = {
     invalidAnimal: "Enter an animal name and a valid daily limit.", invalidFood: "Enter a valid name and quantity for each food item.",
     saved: "Routine updated.", added: "Animal added.", deleted: "Routine deleted.", loginError: "Admin sign-in failed. Check the email and password.",
     unauthorized: "This account does not have admin access.", firebaseError: "Firebase could not be initialized. Check the app configuration.",
+    translationError: "Some names could not be translated. The free translation service may be unavailable or rate-limited.",
     dayNames: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     dayShort: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
     animalNames: {
@@ -53,6 +54,7 @@ const languages = {
     saved: "রুটিন আপডেট করা হয়েছে।", added: "নতুন প্রাণী যোগ করা হয়েছে।", deleted: "রুটিন মুছে ফেলা হয়েছে।",
     loginError: "অ্যাডমিন লগইন হয়নি। ইমেইল ও পাসওয়ার্ড পরীক্ষা করুন।", unauthorized: "এই অ্যাকাউন্টের অ্যাডমিন অ্যাক্সেস নেই।",
     firebaseError: "Firebase চালু করা যায়নি। অ্যাপের কনফিগারেশন পরীক্ষা করুন।",
+    translationError: "কিছু নাম অনুবাদ করা যায়নি। বিনামূল্যের অনুবাদ সেবা বন্ধ থাকতে পারে বা সীমা পূর্ণ হতে পারে।",
     dayNames: ["সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার", "রবিবার"],
     dayShort: ["সোম", "মঙ্গল", "বুধ", "বৃহস্পতি", "শুক্র", "শনি", "রবি"],
     animalNames: {
@@ -92,6 +94,7 @@ const languages = {
     invalidAnimal: "أدخل اسم الحيوان والحد اليومي الصحيح.", invalidFood: "أدخل اسماً وكمية صحيحين لكل صنف طعام.",
     saved: "تم تحديث الخطة.", added: "تمت إضافة الحيوان.", deleted: "تم حذف الخطة.", loginError: "فشل دخول المسؤول. تحقق من البريد وكلمة المرور.",
     unauthorized: "هذا الحساب غير مخوّل كمسؤول.", firebaseError: "تعذّر تشغيل Firebase. تحقق من إعدادات التطبيق.",
+    translationError: "تعذّرت ترجمة بعض الأسماء. قد تكون خدمة الترجمة المجانية غير متاحة أو تجاوزت حد الاستخدام.",
     dayNames: ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"],
     dayShort: ["اثن", "ثلا", "أرب", "خمي", "جمع", "سبت", "أحد"],
     animalNames: {
@@ -130,6 +133,7 @@ const languages = {
     invalidAnimal: "पशु का नाम और सही दैनिक सीमा दर्ज करें।", invalidFood: "हर खाद्य सामग्री का सही नाम और मात्रा दर्ज करें।",
     saved: "दिनचर्या अपडेट हुई।", added: "पशु जोड़ा गया।", deleted: "दिनचर्या हटाई गई।", loginError: "एडमिन लॉगिन विफल। ईमेल और पासवर्ड जाँचें।",
     unauthorized: "इस खाते को एडमिन की अनुमति नहीं है।", firebaseError: "Firebase शुरू नहीं हो सका। ऐप कॉन्फ़िगरेशन जाँचें।",
+    translationError: "कुछ नामों का अनुवाद नहीं हो सका। मुफ़्त अनुवाद सेवा अनुपलब्ध हो सकती है या उसकी सीमा पूरी हो सकती है।",
     dayNames: ["सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार", "रविवार"],
     dayShort: ["सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि", "रवि"],
     animalNames: {
@@ -153,6 +157,12 @@ const DAYS = [
   { index: 0 }, { index: 1 }, { index: 2 }, { index: 3 }, { index: 4 }, { index: 5 }, { index: 6 }
 ];
 const normalizeTerm = value => String(value).trim().toLocaleLowerCase().replace(/\s+/g, " ");
+const sourceLanguage = value => {
+  if (/[\u0980-\u09ff]/u.test(value)) return "bn";
+  if (/[\u0600-\u06ff]/u.test(value)) return "ar";
+  if (/[\u0900-\u097f]/u.test(value)) return "hi";
+  return "en";
+};
 const localizedTerms = Object.fromEntries(Object.entries(languages).map(([code, messages]) => [
   code,
   Object.fromEntries(["animalNames", "foodNames"].map(group => [
@@ -160,6 +170,9 @@ const localizedTerms = Object.fromEntries(Object.entries(languages).map(([code, 
     new Map(Object.entries(messages[group]).map(([source, translated]) => [normalizeTerm(source), translated]))
   ]))
 ]));
+const translatedNames = new Map();
+const translationAttempts = new Set();
+const translationKey = (target, value) => `${target}\u0000${normalizeTerm(value)}`;
 const ANIMAL_EMOJI = {
   "red panda": "🐼", "capuchin": "🐒", "meerkat": "🦦",
   "macaw": "🦜", "tortoise": "🐢", "lemur": "🐵", "chimpanzee": "🐵"
@@ -233,7 +246,8 @@ const formatNumber = number => new Intl.NumberFormat(locale()).format(number);
 const currentDay = () => (new Date().getDay() + 6) % 7;
 const dayName = index => languages[language].dayNames[index];
 const animalCountLabel = count => count === 1 ? languages[language].animal : languages[language].animals;
-const localizedTerm = (group, value) => localizedTerms[language][group].get(normalizeTerm(value)) || value;
+const localizedTerm = (group, value) =>
+  translatedNames.get(translationKey(language, value)) || localizedTerms[language][group].get(normalizeTerm(value)) || value;
 
 function showToast(message) {
   const toast = $("toast");
@@ -308,6 +322,7 @@ function setLanguage(nextLanguage) {
 
 function render() {
   const messages = languages[language];
+  void requestNameTranslations();
   weekStrip.innerHTML = DAYS.map((day, index) => {
     const isToday = index === currentDay();
     return `<button class="day-button${index === selectedDay ? " active" : ""}${isToday ? " today" : ""}" type="button" role="tab" aria-selected="${index === selectedDay}" data-day="${index}">
@@ -348,6 +363,54 @@ function render() {
         </div>
       </div>${foods}</article>`;
   }).join("");
+}
+
+async function requestNameTranslations() {
+  const target = language;
+  const names = new Set();
+  for (const day of schedule) {
+    for (const animal of day.animals) {
+      if (animal.name) names.add(animal.name.trim());
+      for (const item of animal.items) {
+        if (item.name) names.add(item.name.trim());
+      }
+    }
+  }
+  const groups = localizedTerms[target];
+  const missing = [...names].filter(name => {
+    if (!name) return false;
+    const key = translationKey(target, name);
+    if (translatedNames.has(key) || translationAttempts.has(key) ||
+        groups.animalNames.has(normalizeTerm(name)) || groups.foodNames.has(normalizeTerm(name)) ||
+        sourceLanguage(name) === target) return false;
+    translationAttempts.add(key);
+    return true;
+  });
+  if (!missing.length) return;
+
+  try {
+    for (let offset = 0; offset < missing.length; offset += 5) {
+      const texts = missing.slice(offset, offset + 5);
+      const response = await fetch("/api/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ target, texts })
+      });
+      if (!response.ok) throw new Error(`Translation API returned ${response.status}`);
+      const result = await response.json();
+      if (!Array.isArray(result.translations) || result.translations.length !== texts.length ||
+          result.translations.some(text => typeof text !== "string")) {
+        throw new Error("Translation API returned an invalid response");
+      }
+      texts.forEach((text, index) => {
+        translatedNames.set(translationKey(target, text), result.translations[index]);
+      });
+    }
+    if (language === target) render();
+  } catch (error) {
+    console.error("Could not translate animal and food names:", error);
+    showToast(languages[target].translationError);
+  }
 }
 
 function addFoodRow(item = {}) {
