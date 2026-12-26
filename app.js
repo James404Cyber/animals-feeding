@@ -294,6 +294,15 @@ function setPasswordVisibility(isVisible) {
   passwordToggle.querySelector(".eye-closed").hidden = !isVisible;
 }
 
+async function offerBrowserPasswordSave() {
+  if (!("PasswordCredential" in window) || !navigator.credentials?.store) return;
+  try {
+    await navigator.credentials.store(new window.PasswordCredential($("loginForm")));
+  } catch (error) {
+    console.warn("The browser could not offer to save this sign-in:", error);
+  }
+}
+
 function showToast(message) {
   const toast = $("toast");
   toast.textContent = message;
@@ -672,7 +681,10 @@ $("authButton").addEventListener("click", async () => {
     }
     return;
   }
-  if (databaseReady) loginDialog.showModal();
+  if (databaseReady) {
+    $("adminEmail").value = firebaseConfig.adminEmail;
+    loginDialog.showModal();
+  }
 });
 $("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
@@ -683,8 +695,10 @@ $("loginForm").addEventListener("submit", async event => {
       $("rememberLogin").checked ? localAuthPersistence : sessionAuthPersistence
     );
     await signIn(auth, $("adminEmail").value.trim(), $("adminPassword").value);
+    await offerBrowserPasswordSave();
     loginDialog.close();
     $("loginForm").reset();
+    $("adminEmail").value = firebaseConfig.adminEmail;
     setPasswordVisibility(false);
   } catch (error) {
     console.error("Admin sign-in failed:", error);

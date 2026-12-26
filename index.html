@@ -448,14 +448,14 @@
     </form>
   </dialog>
   <dialog id="loginDialog" aria-labelledby="loginTitle">
-    <form id="loginForm">
+    <form id="loginForm" autocomplete="on">
       <div class="dialog-content">
         <div class="dialog-head"><div><h2 id="loginTitle" data-i18n="adminLogin">Admin login</h2><p data-i18n="loginHint">Sign in with the admin account configured for this app.</p></div><button class="close-button" id="closeLoginButton" type="button" aria-label="Close">×</button></div>
         <label class="field-label" for="adminEmail" data-i18n="email">Email</label>
-        <input class="input" id="adminEmail" type="email" autocomplete="username" required>
+        <input class="input" id="adminEmail" name="username" type="email" autocomplete="username" required>
         <label class="field-label" for="adminPassword" data-i18n="password">Password</label>
         <div class="password-input-wrap">
-          <input class="input" id="adminPassword" type="password" autocomplete="current-password" required>
+          <input class="input" id="adminPassword" name="current-password" type="password" autocomplete="current-password" required>
           <button class="password-toggle" id="togglePassword" type="button" aria-label="Show password">
             <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
             <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="m3 3 18 18"></path><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"></path><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15.7 15.7 0 0 1-3 3.8"></path><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.5 10.5 0 0 0 4-.8"></path></svg>
