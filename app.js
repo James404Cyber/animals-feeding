@@ -23,6 +23,11 @@ const languages = {
     unauthorized: "This account does not have admin access.", firebaseError: "Firebase could not be initialized. Check the app configuration.",
     dayNames: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     dayShort: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    animalNames: {
+      "red panda": "Red Panda", capuchin: "Capuchin", meerkat: "Meerkat", macaw: "Macaw",
+      tortoise: "Tortoise", lemur: "Lemur", chimpanzee: "Chimpanzee", squirrel: "Squirrel",
+      baboon: "Baboon", "baboon(small)": "Baboon (small)", "baboon (small)": "Baboon (small)", vervet: "Vervet"
+    },
     foodNames: { "আপেল": "Apple", "নাশপাতি": "Pear", "বাঁশপাতা": "Bamboo leaves", "কলা": "Banana", "সেদ্ধ ডিম": "Boiled egg", "মিষ্টি আলু": "Sweet potato", "গাজর": "Carrot", "কুমড়ার বিচি": "Pumpkin seeds", "পেঁপে": "Papaya", "কাঠবাদাম": "Almonds", "শাকপাতা": "Leafy greens", "লেটুস পাতা": "Lettuce", "ক্যাকটাস": "Cactus", "ডিম": "Egg", "বিটরুট": "Beetroot", "পাতা": "Leaves", "আলু": "Potato", "শসা": "Cucumber" }
   },
   bn: {
@@ -50,7 +55,19 @@ const languages = {
     firebaseError: "Firebase চালু করা যায়নি। অ্যাপের কনফিগারেশন পরীক্ষা করুন।",
     dayNames: ["সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার", "রবিবার"],
     dayShort: ["সোম", "মঙ্গল", "বুধ", "বৃহস্পতি", "শুক্র", "শনি", "রবি"],
-    foodNames: { "আপেল": "আপেল", "নাশপাতি": "নাশপাতি", "বাঁশপাতা": "বাঁশপাতা", "কলা": "কলা", "সেদ্ধ ডিম": "সেদ্ধ ডিম", "মিষ্টি আলু": "মিষ্টি আলু", "গাজর": "গাজর", "কুমড়ার বিচি": "কুমড়ার বিচি", "পেঁপে": "পেঁপে", "কাঠবাদাম": "কাঠবাদাম", "শাকপাতা": "শাকপাতা", "লেটুস পাতা": "লেটুস পাতা", "ক্যাকটাস": "ক্যাকটাস", "ডিম": "ডিম", "বিটরুট": "বিটরুট", "পাতা": "পাতা", "আলু": "আলু", "শসা": "শসা" }
+    animalNames: {
+      "red panda": "লাল পান্ডা", capuchin: "কাপুচিন বানর", meerkat: "মিরক্যাট", macaw: "ম্যাকাও",
+      tortoise: "কচ্ছপ", lemur: "লেমুর", chimpanzee: "শিম্পাঞ্জি", squirrel: "কাঠবিড়ালি",
+      baboon: "বেবুন", "baboon(small)": "ছোট বেবুন", "baboon (small)": "ছোট বেবুন", vervet: "ভার্ভেট বানর"
+    },
+    foodNames: {
+      "আপেল": "আপেল", "নাশপাতি": "নাশপাতি", "বাঁশপাতা": "বাঁশপাতা", "কলা": "কলা", "সেদ্ধ ডিম": "সেদ্ধ ডিম", "মিষ্টি আলু": "মিষ্টি আলু", "গাজর": "গাজর", "কুমড়ার বিচি": "কুমড়ার বিচি", "পেঁপে": "পেঁপে", "কাঠবাদাম": "কাঠবাদাম", "শাকপাতা": "শাকপাতা", "লেটুস পাতা": "লেটুস পাতা", "ক্যাকটাস": "ক্যাকটাস", "ডিম": "ডিম", "বিটরুট": "বিটরুট", "পাতা": "পাতা", "আলু": "আলু", "শসা": "শসা",
+      apple: "আপেল", pear: "নাশপাতি", "bamboo leaves": "বাঁশপাতা", banana: "কলা", "boiled egg": "সেদ্ধ ডিম",
+      "sweet potato": "মিষ্টি আলু", carrot: "গাজর", carrots: "গাজর", "pumpkin seeds": "কুমড়ার বিচি",
+      papaya: "পেঁপে", almonds: "কাঠবাদাম", "leafy greens": "শাকপাতা", lettuce: "লেটুস পাতা",
+      cactus: "ক্যাকটাস", egg: "ডিম", eggs: "ডিম", beetroot: "বিটরুট", beetroots: "বিটরুট",
+      leaf: "পাতা", leaves: "পাতা", potato: "আলু", cucumber: "শসা", kosa: "কোসা"
+    }
   },
   ar: {
     brand: "روتين إطعام الحيوانات", brandSub: "خطة إطعام أسبوعية", eyebrow: "رعاية الحيوانات · مخطط أسبوعي",
@@ -76,7 +93,19 @@ const languages = {
     unauthorized: "هذا الحساب غير مخوّل كمسؤول.", firebaseError: "تعذّر تشغيل Firebase. تحقق من إعدادات التطبيق.",
     dayNames: ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"],
     dayShort: ["اثن", "ثلا", "أرب", "خمي", "جمع", "سبت", "أحد"],
-    foodNames: { "আপেল": "تفاح", "নাশপাতি": "كمثرى", "বাঁশপাতা": "أوراق الخيزران", "কলা": "موز", "সেদ্ধ ডিম": "بيض مسلوق", "মিষ্টি আলু": "بطاطا حلوة", "গাজর": "جزر", "কুমড়ার বিচি": "بذور اليقطين", "পেঁপে": "بابايا", "কাঠবাদাম": "لوز", "শাকপাতা": "خضروات ورقية", "লেটুস পাতা": "خس", "ক্যাকটাস": "صبار", "ডিম": "بيض", "বিটরুট": "شمندر", "পাতা": "أوراق", "আলু": "بطاطس", "শসা": "خيار" }
+    animalNames: {
+      "red panda": "الباندا الحمراء", capuchin: "قرد الكبوشي", meerkat: "ميركات", macaw: "ببغاء المكاو",
+      tortoise: "سلحفاة", lemur: "ليمور", chimpanzee: "شمبانزي", squirrel: "سنجاب",
+      baboon: "رباح", "baboon(small)": "رباح صغير", "baboon (small)": "رباح صغير", vervet: "قرد الفرفت"
+    },
+    foodNames: {
+      "আপেল": "تفاح", "নাশপাতি": "كمثرى", "বাঁশপাতা": "أوراق الخيزران", "কলা": "موز", "সেদ্ধ ডিম": "بيض مسلوق", "মিষ্টি আলু": "بطاطا حلوة", "গাজর": "جزر", "কুমড়ার বিচি": "بذور اليقطين", "পেঁপে": "بابايا", "কাঠবাদাম": "لوز", "শাকপাতা": "خضروات ورقية", "লেটুস পাতা": "خس", "ক্যাকটাস": "صبار", "ডিম": "بيض", "বিটরুট": "شمندر", "পাতা": "أوراق", "আলু": "بطاطس", "শসা": "خيار",
+      apple: "تفاح", pear: "كمثرى", "bamboo leaves": "أوراق الخيزران", banana: "موز", "boiled egg": "بيض مسلوق",
+      "sweet potato": "بطاطا حلوة", carrot: "جزر", carrots: "جزر", "pumpkin seeds": "بذور اليقطين",
+      papaya: "بابايا", almonds: "لوز", "leafy greens": "خضروات ورقية", lettuce: "خس", cactus: "صبار",
+      egg: "بيض", eggs: "بيض", beetroot: "شمندر", beetroots: "شمندر", leaf: "ورقة", leaves: "أوراق",
+      potato: "بطاطس", cucumber: "خيار", kosa: "كوسا"
+    }
   },
   hi: {
     brand: "पशु आहार दिनचर्या", brandSub: "साप्ताहिक भोजन योजना", eyebrow: "पशु देखभाल · साप्ताहिक योजनाकार",
@@ -102,13 +131,33 @@ const languages = {
     unauthorized: "इस खाते को एडमिन की अनुमति नहीं है।", firebaseError: "Firebase शुरू नहीं हो सका। ऐप कॉन्फ़िगरेशन जाँचें।",
     dayNames: ["सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार", "रविवार"],
     dayShort: ["सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि", "रवि"],
-    foodNames: { "আপেল": "सेब", "নাশপাতি": "नाशपाती", "বাঁশপাতা": "बाँस के पत्ते", "কলা": "केला", "সেদ্ধ ডিম": "उबला अंडा", "মিষ্টি আলু": "शकरकंद", "গাজর": "गाजर", "কুমড়ার বিচি": "कद्दू के बीज", "পেঁপে": "पपीता", "কাঠবাদাম": "बादाम", "শাকপাতা": "हरी पत्तेदार सब्ज़ियाँ", "লেটুস পাতা": "सलाद पत्ता", "ক্যাকটাস": "कैक्टस", "ডিম": "अंडा", "বিটরুট": "चुकंदर", "পাতা": "पत्ते", "আলু": "आलू", "শসা": "खीरा" }
+    animalNames: {
+      "red panda": "लाल पांडा", capuchin: "कैपुचिन बंदर", meerkat: "मीरकैट", macaw: "मकाव",
+      tortoise: "कछुआ", lemur: "लीमर", chimpanzee: "चिंपैंज़ी", squirrel: "गिलहरी",
+      baboon: "बबून", "baboon(small)": "छोटा बबून", "baboon (small)": "छोटा बबून", vervet: "वर्वेट बंदर"
+    },
+    foodNames: {
+      "আপেল": "सेब", "নাশপাতি": "नाशपाती", "বাঁশপাতা": "बाँस के पत्ते", "কলা": "केला", "সেদ্ধ ডিম": "उबला अंडा", "মিষ্টি আলু": "शकरकंद", "গাজর": "गाजर", "কুমড়ার বিচি": "कद्दू के बीज", "পেঁপে": "पपीता", "কাঠবাদাম": "बादाम", "শাকপাতা": "हरी पत्तेदार सब्ज़ियाँ", "লেটুস পাতা": "सलाद पत्ता", "ক্যাকটাস": "कैक्टस", "ডিম": "अंडा", "বিটরুট": "चुकंदर", "পাতা": "पत्ते", "আলু": "आलू", "শসা": "खीरा",
+      apple: "सेब", pear: "नाशपाती", "bamboo leaves": "बाँस के पत्ते", banana: "केला", "boiled egg": "उबला अंडा",
+      "sweet potato": "शकरकंद", carrot: "गाजर", carrots: "गाजर", "pumpkin seeds": "कद्दू के बीज",
+      papaya: "पपीता", almonds: "बादाम", "leafy greens": "हरी पत्तेदार सब्ज़ियाँ", lettuce: "सलाद पत्ता",
+      cactus: "कैक्टस", egg: "अंडा", eggs: "अंडे", beetroot: "चुकंदर", beetroots: "चुकंदर",
+      leaf: "पत्ता", leaves: "पत्ते", potato: "आलू", cucumber: "खीरा", kosa: "कोसा"
+    }
   }
 };
 
 const DAYS = [
   { index: 0 }, { index: 1 }, { index: 2 }, { index: 3 }, { index: 4 }, { index: 5 }, { index: 6 }
 ];
+const normalizeTerm = value => String(value).trim().toLocaleLowerCase().replace(/\s+/g, " ");
+const localizedTerms = Object.fromEntries(Object.entries(languages).map(([code, messages]) => [
+  code,
+  Object.fromEntries(["animalNames", "foodNames"].map(group => [
+    group,
+    new Map(Object.entries(messages[group]).map(([source, translated]) => [normalizeTerm(source), translated]))
+  ]))
+]));
 const ANIMAL_EMOJI = {
   "red panda": "🐼", "capuchin": "🐒", "meerkat": "🦦",
   "macaw": "🦜", "tortoise": "🐢", "lemur": "🐵", "chimpanzee": "🐵"
@@ -182,6 +231,7 @@ const formatNumber = number => new Intl.NumberFormat(locale()).format(number);
 const currentDay = () => (new Date().getDay() + 6) % 7;
 const dayName = index => languages[language].dayNames[index];
 const animalCountLabel = count => count === 1 ? languages[language].animal : languages[language].animals;
+const localizedTerm = (group, value) => localizedTerms[language][group].get(normalizeTerm(value)) || value;
 
 function showToast(message) {
   const toast = $("toast");
@@ -279,14 +329,14 @@ function render() {
     const emoji = ANIMAL_EMOJI[animal.name.toLocaleLowerCase()] || "🐾";
     const foods = animal.items.length
       ? `<div class="food-list">${animal.items.map(item => {
-          const foodName = messages.foodNames[item.name] || item.name;
+          const foodName = localizedTerm("foodNames", item.name);
           return `<span class="food-chip">${escapeHtml(foodName)} <span class="food-qty">${formatNumber(item.qty)} ${item.unit === "g" ? messages.grams : messages.pieces}</span></span>`;
         }).join("")}</div>`
       : `<div class="empty-food">${t("emptyFood")}</div>`;
     return `<article class="animal-card">
       <div class="animal-top">
         <div class="animal-name-wrap"><div class="animal-avatar" aria-hidden="true">${emoji}</div>
-          <div><h4 class="animal-name">${escapeHtml(animal.name)}</h4><div class="animal-meta">${dayName(selectedDay)} ${t("routineFor")}</div></div>
+          <div><h4 class="animal-name">${escapeHtml(localizedTerm("animalNames", animal.name))}</h4><div class="animal-meta">${dayName(selectedDay)} ${t("routineFor")}</div></div>
         </div>
         <div class="animal-name-wrap"><span class="animal-limit">${t("limitLabel")} ${formatNumber(animal.limit)} ${messages.grams}</span>
           ${isAdmin ? `<div class="card-actions">

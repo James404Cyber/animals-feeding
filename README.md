@@ -16,4 +16,6 @@ The first admin edit creates the shared `feedingSchedule` data from the sample r
 
 Open `index.html` in a browser to preview the sample plan and language selector. Firebase modules are loaded from Google's CDN after Firebase configuration is added. For Firebase authentication and database access, serve the page from an HTTPS host or a local web server.
 
+Known animal and food names are translated locally for English, Arabic, Bangla, and Hindi. Unknown custom names stay as entered; translating arbitrary names would require a separately hosted translation service.
+
 Consult the responsible veterinarian before changing animal-specific portions.
