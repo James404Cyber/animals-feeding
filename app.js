@@ -1,6 +1,6 @@
 const languages = {
   en: {
-    brand: "Animal Feeding Routine", brandSub: "Weekly feeding planner", eyebrow: "ANIMAL CARE · WEEKLY PLANNER",
+    brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "ANIMAL CARE · WEEKLY PLANNER",
     pageTitle: "Feeding routine", subtitle: "Keep each day's food and portions organized in one place.",
     weeklySummary: "Weekly summary", animalEntries: "Weekly animal entries", foodItems: "Food items", weeklyRoutine: "Weekly routine", daysUnit: "days", language: "Language",
     plannerTitle: "Weekly feeding plan", plannerHint: "Choose a day to see animals and food portions", addAnimal: "Add animal",
@@ -34,7 +34,7 @@ const languages = {
     foodNames: { "আপেল": "Apple", "নাশপাতি": "Pear", "বাঁশপাতা": "Bamboo leaves", "কলা": "Banana", "সেদ্ধ ডিম": "Boiled egg", "মিষ্টি আলু": "Sweet potato", "গাজর": "Carrot", "কুমড়ার বিচি": "Pumpkin seeds", "পেঁপে": "Papaya", "কাঠবাদাম": "Almonds", "শাকপাতা": "Leafy greens", "লেটুস পাতা": "Lettuce", "ক্যাকটাস": "Cactus", "ডিম": "Egg", "বিটরুট": "Beetroot", "পাতা": "Leaves", "আলু": "Potato", "শসা": "Cucumber", "আম": "Mango", mango: "Mango", mangoes: "Mangoes" }
   },
   bn: {
-    brand: "প্রাণী খাদ্য রুটিন", brandSub: "সাপ্তাহিক ফিডিং প্ল্যান", eyebrow: "প্রাণীর যত্ন · সাপ্তাহিক পরিকল্পনা",
+    brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "প্রাণীর যত্ন · সাপ্তাহিক পরিকল্পনা",
     pageTitle: "খাবারের রুটিন", subtitle: "প্রতিদিনের খাবার ও পরিমাণ এক জায়গায় গুছিয়ে রাখুন।",
     weeklySummary: "সাপ্তাহিক সারাংশ", animalEntries: "সাপ্তাহিক প্রাণী এন্ট্রি", foodItems: "খাবারের আইটেম", weeklyRoutine: "সাপ্তাহিক রুটিন", daysUnit: "দিন", language: "ভাষা",
     plannerTitle: "সাপ্তাহিক খাবারের তালিকা", plannerHint: "দিন নির্বাচন করে প্রাণী ও খাবারের পরিমাণ দেখুন", addAnimal: "প্রাণী যোগ করুন",
@@ -77,7 +77,7 @@ const languages = {
     }
   },
   ar: {
-    brand: "روتين إطعام الحيوانات", brandSub: "خطة إطعام أسبوعية", eyebrow: "رعاية الحيوانات · مخطط أسبوعي",
+    brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "رعاية الحيوانات · مخطط أسبوعي",
     pageTitle: "روتين الإطعام", subtitle: "نظّم طعام كل يوم وكمياته في مكان واحد.",
     weeklySummary: "ملخص الأسبوع", animalEntries: "سجلات الحيوانات الأسبوعية", foodItems: "أصناف الطعام", weeklyRoutine: "الروتين الأسبوعي", daysUnit: "أيام", language: "اللغة",
     plannerTitle: "خطة الإطعام الأسبوعية", plannerHint: "اختر يوماً لعرض الحيوانات وكميات الطعام", addAnimal: "إضافة حيوان",
@@ -118,7 +118,7 @@ const languages = {
     }
   },
   hi: {
-    brand: "पशु आहार दिनचर्या", brandSub: "साप्ताहिक भोजन योजना", eyebrow: "पशु देखभाल · साप्ताहिक योजनाकार",
+    brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "पशु देखभाल · साप्ताहिक योजनाकार",
     pageTitle: "भोजन दिनचर्या", subtitle: "हर दिन का भोजन और मात्रा एक ही जगह व्यवस्थित रखें।",
     weeklySummary: "साप्ताहिक सारांश", animalEntries: "साप्ताहिक पशु प्रविष्टियाँ", foodItems: "खाद्य सामग्री", weeklyRoutine: "साप्ताहिक दिनचर्या", daysUnit: "दिन", language: "भाषा",
     plannerTitle: "साप्ताहिक भोजन योजना", plannerHint: "पशु और भोजन की मात्रा देखने के लिए दिन चुनें", addAnimal: "पशु जोड़ें",
@@ -349,7 +349,7 @@ function setLanguage(nextLanguage) {
   });
   $("weekStat").textContent = `${formatNumber(7)} ${t("daysUnit")}`;
   $("dateLabel").textContent = new Intl.DateTimeFormat(locale(), { day: "numeric", month: "long", year: "numeric" }).format(new Date());
-  document.title = t("brand");
+  document.title = `${t("brand")} - ${t("brandSub")}`;
   $("languageSelect").setAttribute("aria-label", t("language"));
   if (dialog.open) {
     const animal = editingAnimalId && schedule[selectedDay].animals.find(item => item.id === editingAnimalId);
@@ -403,7 +403,7 @@ function render() {
     const foods = animal.items.length
       ? `<div class="food-list">${animal.items.map(item => {
           const foodName = localizedTerm("foodNames", item.name, item.translations);
-          return `<span class="food-chip">${escapeHtml(foodName)} <span class="food-qty">${formatNumber(item.qty)} ${item.unit === "g" ? messages.grams : messages.pieces}</span></span>`;
+          return `<span class="food-chip"><span class="food-name">${escapeHtml(foodName)}</span><span class="food-qty">${formatNumber(item.qty)} ${item.unit === "g" ? messages.grams : messages.pieces}</span></span>`;
         }).join("")}</div>`
       : `<div class="empty-food">${t("emptyFood")}</div>`;
     return `<article class="animal-card">
