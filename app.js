@@ -241,13 +241,32 @@ const foodRows = $("foodRows");
 const animalForm = $("animalForm");
 const languageSelect = $("languageSelect");
 const t = key => languages[language][key];
-const locale = () => ({ en: "en-US", ar: "ar", bn: "bn-BD", hi: "hi-IN" })[language];
+const locale = () => ({ en: "en-US", ar: "ar-u-nu-arab", bn: "bn-BD", hi: "hi-IN-u-nu-deva" })[language];
 const formatNumber = number => new Intl.NumberFormat(locale()).format(number);
 const currentDay = () => (new Date().getDay() + 6) % 7;
 const dayName = index => languages[language].dayNames[index];
 const animalCountLabel = count => count === 1 ? languages[language].animal : languages[language].animals;
 const localizedTerm = (group, value) =>
   translatedNames.get(translationKey(language, value)) || localizedTerms[language][group].get(normalizeTerm(value)) || value;
+
+function updateEditorName(input, group) {
+  const sourceName = input.dataset.sourceName || "";
+  const previousDisplay = input.dataset.displayName ?? sourceName;
+  if (input.value !== previousDisplay) return;
+  const displayName = localizedTerm(group, sourceName);
+  input.value = displayName;
+  input.dataset.displayName = displayName;
+}
+
+function refreshEditorNames() {
+  if (!dialog.open) return;
+  updateEditorName($("animalName"), "animalNames");
+  foodRows.querySelectorAll(".food-name").forEach(input => updateEditorName(input, "foodNames"));
+}
+
+function editorNameValue(input) {
+  return input.value === input.dataset.displayName ? input.dataset.sourceName : input.value.trim();
+}
 
 function showToast(message) {
   const toast = $("toast");
@@ -301,6 +320,7 @@ function setLanguage(nextLanguage) {
     const animal = editingAnimalId && schedule[selectedDay].animals.find(item => item.id === editingAnimalId);
     $("dialogTitle").textContent = animal ? t("editTitle") : t("addTitle");
     $("dialogSubtitle").textContent = `${animal ? t("editFor") : t("createFor")} ${dayName(selectedDay)}`;
+    refreshEditorNames();
     foodRows.querySelectorAll(".food-row").forEach(row => {
       const name = row.querySelector(".food-name");
       const quantity = row.querySelector(".food-qty-input");
@@ -406,6 +426,7 @@ async function requestNameTranslations() {
         translatedNames.set(translationKey(target, text), result.translations[index]);
       });
     }
+    refreshEditorNames();
     if (language === target) render();
   } catch (error) {
     console.error("Could not translate animal and food names:", error);
@@ -420,6 +441,10 @@ function addFoodRow(item = {}) {
     <input class="input food-qty-input" type="number" min="0.01" max="100000" step="any" placeholder="${t("quantity")}" aria-label="${t("quantity")}" value="${item.qty ?? ""}">
     <select class="input food-unit" aria-label="${t("unit")}"><option value="g">${t("grams")}</option><option value="pcs">${t("pieces")}</option></select>
     <button class="food-remove" type="button" aria-label="${t("removeItem")}">×</button>`;
+  const foodName = row.querySelector(".food-name");
+  foodName.dataset.sourceName = item.name || "";
+  foodName.dataset.displayName = item.name || "";
+  updateEditorName(foodName, "foodNames");
   row.querySelector(".food-unit").value = item.unit === "pcs" ? "pcs" : "g";
   foodRows.append(row);
 }
@@ -429,7 +454,11 @@ function openEditor(animal = null) {
   editingAnimalId = animal?.id || null;
   $("dialogTitle").textContent = animal ? t("editTitle") : t("addTitle");
   $("dialogSubtitle").textContent = `${animal ? t("editFor") : t("createFor")} ${dayName(selectedDay)}`;
-  $("animalName").value = animal?.name || "";
+  const animalName = $("animalName");
+  animalName.dataset.sourceName = animal?.name || "";
+  animalName.dataset.displayName = animal?.name || "";
+  animalName.value = animal?.name || "";
+  updateEditorName(animalName, "animalNames");
   $("dailyLimit").value = animal?.limit ?? "";
   foodRows.replaceChildren();
   (animal?.items?.length ? animal.items : [{}]).forEach(addFoodRow);
@@ -487,12 +516,12 @@ $("cancelLoginButton").addEventListener("click", () => loginDialog.close());
 animalForm.addEventListener("submit", event => {
   event.preventDefault();
   if (!isAdmin || !animalForm.reportValidity()) return;
-  const name = $("animalName").value.trim();
+  const name = editorNameValue($("animalName"));
   const limit = Number($("dailyLimit").value);
   const rows = [...foodRows.querySelectorAll(".food-row")];
   const items = rows.map(row => ({
     id: newId(),
-    name: row.querySelector(".food-name").value.trim(),
+    name: editorNameValue(row.querySelector(".food-name")),
     qty: Number(row.querySelector(".food-qty-input").value),
     unit: row.querySelector(".food-unit").value
   })).filter(item => item.name && Number.isFinite(item.qty) && item.qty > 0);
