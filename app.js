@@ -14,6 +14,7 @@ const languages = {
     cancel: "Cancel", save: "Save", close: "Close", adminLogin: "Admin login",
     loginHint: "Sign in with the admin account configured for this app.", email: "Email", password: "Password",
     rememberLogin: "Keep me signed in on this device",
+    showPassword: "Show password", hidePassword: "Hide password",
     signIn: "Sign in", signOut: "Sign out", edit: "Edit", delete: "Delete", noRoutine: "No routine has been added for this day yet.",
     addFood: "Add food item", foodName: "Food name", quantity: "Quantity", unit: "Unit", removeItem: "Remove item",
     pieces: "pcs", routineFor: "feeding routine", limitLabel: "Limit", emptyFood: "No food items have been added yet.",
@@ -47,6 +48,7 @@ const languages = {
     cancel: "বাতিল", save: "সেভ করুন", close: "বন্ধ করুন", adminLogin: "অ্যাডমিন লগইন",
     loginHint: "এই অ্যাপের জন্য নির্ধারিত অ্যাডমিন অ্যাকাউন্ট দিয়ে লগইন করুন।", email: "ইমেইল", password: "পাসওয়ার্ড",
     rememberLogin: "এই ডিভাইসে লগইন রাখা",
+    showPassword: "পাসওয়ার্ড দেখান", hidePassword: "পাসওয়ার্ড লুকান",
     signIn: "লগইন", signOut: "লগআউট", edit: "সম্পাদনা", delete: "মুছুন", noRoutine: "এই দিনের জন্য এখনো কোনো রুটিন নেই।",
     addFood: "খাবারের আইটেম যোগ করুন", foodName: "খাবারের নাম", quantity: "পরিমাণ", unit: "একক", removeItem: "আইটেম মুছুন",
     pieces: "টি", routineFor: "দিনের খাবারের রুটিন", limitLabel: "সীমা", emptyFood: "এখনো কোনো খাবারের আইটেম যোগ করা হয়নি।",
@@ -89,6 +91,7 @@ const languages = {
     cancel: "إلغاء", save: "حفظ", close: "إغلاق", adminLogin: "دخول المسؤول",
     loginHint: "سجّل الدخول بحساب المسؤول المُعدّ لهذا التطبيق.", email: "البريد الإلكتروني", password: "كلمة المرور",
     rememberLogin: "إبقائي مسجّل الدخول على هذا الجهاز",
+    showPassword: "إظهار كلمة المرور", hidePassword: "إخفاء كلمة المرور",
     signIn: "تسجيل الدخول", signOut: "تسجيل الخروج", edit: "تعديل", delete: "حذف", noRoutine: "لم تتم إضافة خطة لهذا اليوم بعد.",
     addFood: "إضافة صنف طعام", foodName: "اسم الطعام", quantity: "الكمية", unit: "الوحدة", removeItem: "حذف الصنف",
     pieces: "قطعة", routineFor: "خطة إطعام", limitLabel: "الحد", emptyFood: "لم تتم إضافة أصناف طعام بعد.",
@@ -129,6 +132,7 @@ const languages = {
     cancel: "रद्द करें", save: "सहेजें", close: "बंद करें", adminLogin: "एडमिन लॉगिन",
     loginHint: "इस ऐप के लिए कॉन्फ़िगर किए गए एडमिन खाते से साइन इन करें।", email: "ईमेल", password: "पासवर्ड",
     rememberLogin: "इस डिवाइस पर मुझे साइन इन रखें",
+    showPassword: "पासवर्ड दिखाएँ", hidePassword: "पासवर्ड छिपाएँ",
     signIn: "साइन इन", signOut: "साइन आउट", edit: "बदलें", delete: "हटाएँ", noRoutine: "इस दिन के लिए अभी कोई दिनचर्या नहीं है।",
     addFood: "खाद्य सामग्री जोड़ें", foodName: "खाने का नाम", quantity: "मात्रा", unit: "इकाई", removeItem: "सामग्री हटाएँ",
     pieces: "पीस", routineFor: "का भोजन", limitLabel: "सीमा", emptyFood: "अभी कोई खाद्य सामग्री नहीं जोड़ी गई है।",
@@ -247,6 +251,8 @@ const dialog = $("animalDialog");
 const loginDialog = $("loginDialog");
 const foodRows = $("foodRows");
 const animalForm = $("animalForm");
+const passwordInput = $("adminPassword");
+const passwordToggle = $("togglePassword");
 const languageSelect = $("languageSelect");
 const t = key => languages[language][key];
 const locale = () => ({ en: "en-US", ar: "ar-u-nu-arab", bn: "bn-BD", hi: "hi-IN-u-nu-deva" })[language];
@@ -279,6 +285,13 @@ function editorNameValue(input) {
 
 function editorNameTranslations(input) {
   return input.value === input.dataset.displayName ? JSON.parse(input.dataset.translations || "{}") : {};
+}
+
+function setPasswordVisibility(isVisible) {
+  passwordInput.type = isVisible ? "text" : "password";
+  passwordToggle.setAttribute("aria-label", t(isVisible ? "hidePassword" : "showPassword"));
+  passwordToggle.querySelector(".eye-open").hidden = isVisible;
+  passwordToggle.querySelector(".eye-closed").hidden = !isVisible;
 }
 
 function showToast(message) {
@@ -349,6 +362,7 @@ function setLanguage(nextLanguage) {
   }
   $("closeDialogButton").setAttribute("aria-label", t("close"));
   $("closeLoginButton").setAttribute("aria-label", t("close"));
+  passwordToggle.setAttribute("aria-label", t(passwordInput.type === "password" ? "showPassword" : "hidePassword"));
   updatePermissions();
   setSyncMessage(databaseReady ? "syncReady" : "syncDemo", !databaseReady);
 }
@@ -580,8 +594,15 @@ foodRows.addEventListener("click", event => {
 });
 $("closeDialogButton").addEventListener("click", () => dialog.close());
 $("cancelDialogButton").addEventListener("click", () => dialog.close());
-$("closeLoginButton").addEventListener("click", () => loginDialog.close());
-$("cancelLoginButton").addEventListener("click", () => loginDialog.close());
+$("closeLoginButton").addEventListener("click", () => {
+  setPasswordVisibility(false);
+  loginDialog.close();
+});
+$("cancelLoginButton").addEventListener("click", () => {
+  setPasswordVisibility(false);
+  loginDialog.close();
+});
+passwordToggle.addEventListener("click", () => setPasswordVisibility(passwordInput.type === "password"));
 animalForm.addEventListener("submit", async event => {
   event.preventDefault();
   if (!isAdmin || isSaving || !animalForm.reportValidity()) return;
@@ -664,6 +685,7 @@ $("loginForm").addEventListener("submit", async event => {
     await signIn(auth, $("adminEmail").value.trim(), $("adminPassword").value);
     loginDialog.close();
     $("loginForm").reset();
+    setPasswordVisibility(false);
   } catch (error) {
     console.error("Admin sign-in failed:", error);
     showToast(t("loginError"));
