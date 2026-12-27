@@ -63,7 +63,7 @@ const languages = {
     dayShort: ["সোম", "মঙ্গল", "বুধ", "বৃহস্পতি", "শুক্র", "শনি", "রবি"],
     animalNames: {
       "red panda": "লাল পান্ডা", capuchin: "কাপুচিন বানর", meerkat: "মিরক্যাট", macaw: "ম্যাকাও",
-      tortoise: "কচ্ছপ", lemur: "লেমুর", chimpanzee: "শিম্পাঞ্জি", squirrel: "কাঠবিড়ালি",
+      tortoise: "কচ্ছপ", lemur: "লেমুর", chimpanzee: "শিম্পাঞ্জি", squirrel: "কাঠবিড়ালি", mona: "মোনা",
       baboon: "বেবুন", "baboon(small)": "ছোট বেবুন", "baboon (small)": "ছোট বেবুন", vervet: "ভার্ভেট বানর"
     },
     foodNames: {
@@ -164,7 +164,7 @@ const languages = {
 const DAYS = [
   { index: 0 }, { index: 1 }, { index: 2 }, { index: 3 }, { index: 4 }, { index: 5 }, { index: 6 }
 ];
-const normalizeTerm = value => String(value).trim().toLocaleLowerCase().replace(/\s+/g, " ");
+const normalizeTerm = value => String(value).trim().toLowerCase().replace(/\s+/g, " ");
 const sourceLanguage = value => {
   if (/[\u0980-\u09ff]/u.test(value)) return "bn";
   if (/[\u0600-\u06ff]/u.test(value)) return "ar";
@@ -179,8 +179,11 @@ const localizedTerms = Object.fromEntries(Object.entries(languages).map(([code, 
   ]))
 ]));
 const translatedNames = new Map();
+const nameTranslationCache = new Map();
 const translationAttempts = new Set();
 const translationKey = (target, value) => `${target}\u0000${normalizeTerm(value)}`;
+const translationCacheKey = (group, value) => [...new TextEncoder().encode(`${group}\u0000${normalizeTerm(value)}`)]
+  .map(byte => byte.toString(16).padStart(2, "0")).join("");
 const ANIMAL_EMOJI = {
   "red panda": "🐼", "capuchin": "🐒", "meerkat": "🦦",
   "macaw": "🦜", "tortoise": "🐢", "lemur": "🐵", "chimpanzee": "🐵"
@@ -247,7 +250,10 @@ let isAdmin = false;
 let isSaving = false;
 let databaseReady = false;
 let scheduleRef = null;
+let translationCacheRef = null;
 let cloudSet = null;
+let cloudUpdate = null;
+let translationCacheReady = Promise.resolve();
 let auth = null;
 let signIn = null;
 let signOut = null;
@@ -273,8 +279,24 @@ const currentDay = () => (new Date().getDay() + 6) % 7;
 const dayName = index => languages[language].dayNames[index];
 const animalCountLabel = count => count === 1 ? languages[language].animal : languages[language].animals;
 const localizedTerm = (group, value, translations = {}) =>
-  translations?.[language] || translatedNames.get(translationKey(language, value)) ||
-  localizedTerms[language][group].get(normalizeTerm(value)) || value;
+  localizedTerms[language][group].get(normalizeTerm(value)) || translations?.[language] ||
+  nameTranslationCache.get(translationCacheKey(group, value))?.translations?.[language] ||
+  translatedNames.get(translationKey(language, value)) || value;
+
+function loadNameTranslationCache(value) {
+  nameTranslationCache.clear();
+  if (!value || typeof value !== "object") return;
+  for (const [key, entry] of Object.entries(value)) {
+    if (!entry || !["animalNames", "foodNames"].includes(entry.group) ||
+        typeof entry.source !== "string" || !entry.translations || typeof entry.translations !== "object") continue;
+    const translations = Object.fromEntries(Object.entries(entry.translations).filter(([target, translation]) =>
+      languages[target] && typeof translation === "string" && translation.trim()));
+    nameTranslationCache.set(key, { ...entry, translations });
+    for (const [target, translation] of Object.entries(translations)) {
+      translatedNames.set(translationKey(target, entry.source), translation);
+    }
+  }
+}
 
 function updateEditorName(input, group) {
   const sourceName = input.dataset.sourceName || "";
@@ -440,30 +462,35 @@ function render() {
 
 async function requestNameTranslations() {
   const target = language;
-  const names = new Set();
+  if (databaseReady) await translationCacheReady;
+  const missingByKey = new Map();
+  const groups = localizedTerms[target];
+  const addMissing = (group, name, translations) => {
+    const cleanName = name.trim();
+    if (!cleanName || translations?.[target] || sourceLanguage(cleanName) === target ||
+        groups[group].has(normalizeTerm(cleanName)) ||
+        nameTranslationCache.get(translationCacheKey(group, cleanName))?.translations?.[target]) return;
+    const attemptKey = `${target}\u0000${translationCacheKey(group, cleanName)}`;
+    if (translatedNames.has(translationKey(target, cleanName)) || translationAttempts.has(attemptKey)) return;
+    translationAttempts.add(attemptKey);
+    missingByKey.set(translationCacheKey(group, cleanName), { group, name: cleanName });
+  };
   for (const day of schedule) {
     for (const animal of day.animals) {
-      if (animal.name && !animal.translations?.[target]) names.add(animal.name.trim());
+      addMissing("animalNames", animal.name || "", animal.translations);
       for (const item of animal.items) {
-        if (item.name && !item.translations?.[target]) names.add(item.name.trim());
+        addMissing("foodNames", item.name || "", item.translations);
       }
     }
   }
-  const groups = localizedTerms[target];
-  const missing = [...names].filter(name => {
-    if (!name) return false;
-    const key = translationKey(target, name);
-    if (translatedNames.has(key) || translationAttempts.has(key) ||
-        groups.animalNames.has(normalizeTerm(name)) || groups.foodNames.has(normalizeTerm(name)) ||
-        sourceLanguage(name) === target) return false;
-    translationAttempts.add(key);
-    return true;
-  });
-  if (!missing.length) return;
+  if (!missingByKey.size) return;
 
   try {
-    for (let offset = 0; offset < missing.length; offset += 5) {
-      const texts = missing.slice(offset, offset + 5);
+    const missing = [...missingByKey.values()];
+    const names = [...new Set(missing.map(entry => entry.name))];
+    const translatedByName = new Map();
+    for (let offset = 0; offset < names.length; offset += 5) {
+      const texts = names.slice(offset, offset + 5);
       const response = await fetch("/api/translate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -472,71 +499,108 @@ async function requestNameTranslations() {
       if (!response.ok) throw new Error(`Translation API returned ${response.status}`);
       const result = await response.json();
       if (!Array.isArray(result.translations) || result.translations.length !== texts.length ||
-          result.translations.some(text => typeof text !== "string")) {
+          result.translations.some(text => typeof text !== "string" || !text.trim())) {
         throw new Error("Translation API returned an invalid response");
       }
       texts.forEach((text, index) => {
         translatedNames.set(translationKey(target, text), result.translations[index]);
+        translatedByName.set(text, result.translations[index]);
       });
+    }
+    const cacheUpdates = {};
+    for (const [key, entry] of missingByKey) {
+      const previous = nameTranslationCache.get(key);
+      const translations = { ...previous?.translations, [target]: translatedByName.get(entry.name) };
+      nameTranslationCache.set(key, { source: entry.name, group: entry.group, translations });
+      cacheUpdates[key] = { source: entry.name, group: entry.group, translations };
+    }
+    if (isAdmin && translationCacheRef && cloudUpdate) {
+      await cloudUpdate(translationCacheRef, cacheUpdates);
     }
     refreshEditorNames();
     if (language === target) render();
   } catch (error) {
+    for (const entry of missingByKey.values()) {
+      translationAttempts.delete(`${target}\u0000${translationCacheKey(entry.group, entry.name)}`);
+    }
     console.error("Could not translate animal and food names:", error);
     showToast(languages[target].translationError);
   }
 }
 
 async function translateNamesForStorage(entries) {
+  if (databaseReady) await translationCacheReady;
   const targets = Object.keys(languages);
   const results = entries.map(entry => ({ translations: { ...entry.translations } }));
   const pending = [];
   const missingTargets = new Set();
 
   entries.forEach((entry, index) => {
+    const name = entry.name.trim();
+    const cached = nameTranslationCache.get(translationCacheKey(entry.group, name))?.translations || {};
     for (const target of targets) {
-      if (typeof results[index].translations[target] === "string" && results[index].translations[target].trim()) continue;
-      if (sourceLanguage(entry.name) === target) {
-        results[index].translations[target] = entry.name;
-        continue;
-      }
-      const known = localizedTerms[target][entry.group].get(normalizeTerm(entry.name)) ||
-        translatedNames.get(translationKey(target, entry.name));
+      const known = localizedTerms[target][entry.group].get(normalizeTerm(name));
       if (known) {
         results[index].translations[target] = known;
         continue;
       }
-      pending.push({ index, target, name: entry.name });
+      if (typeof results[index].translations[target] === "string" && results[index].translations[target].trim()) continue;
+      if (sourceLanguage(name) === target) {
+        results[index].translations[target] = name;
+        continue;
+      }
+      const cachedTranslation = cached[target] || translatedNames.get(translationKey(target, name));
+      if (cachedTranslation) {
+        results[index].translations[target] = cachedTranslation;
+        continue;
+      }
+      pending.push({ index, target, name });
       missingTargets.add(target);
     }
   });
 
-  if (!pending.length) return results.map(result => result.translations);
-  const names = [...new Set(pending.map(entry => entry.name))];
-  const translationsByName = new Map(names.map(name => [name, {}]));
-  for (let offset = 0; offset < names.length; offset += 5) {
-    const texts = names.slice(offset, offset + 5);
-    const response = await fetch("/api/translate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ targets: [...missingTargets], texts })
-    });
-    if (!response.ok) throw new Error(`Translation API returned ${response.status}`);
-    const result = await response.json();
-    for (const target of missingTargets) {
-      const translations = result.translationsByTarget?.[target];
-      if (!Array.isArray(translations) || translations.length !== texts.length ||
-          translations.some(text => typeof text !== "string" || !text.trim())) {
-        throw new Error(`Translation API returned invalid ${target} translations`);
-      }
-      texts.forEach((name, index) => {
-        translationsByName.get(name)[target] = translations[index];
+  if (pending.length) {
+    const names = [...new Set(pending.map(entry => entry.name))];
+    const translationsByName = new Map(names.map(name => [name, {}]));
+    for (let offset = 0; offset < names.length; offset += 5) {
+      const texts = names.slice(offset, offset + 5);
+      const response = await fetch("/api/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ targets: [...missingTargets], texts })
       });
+      if (!response.ok) throw new Error(`Translation API returned ${response.status}`);
+      const result = await response.json();
+      for (const target of missingTargets) {
+        const translations = result.translationsByTarget?.[target];
+        if (!Array.isArray(translations) || translations.length !== texts.length ||
+            translations.some(text => typeof text !== "string" || !text.trim())) {
+          throw new Error(`Translation API returned invalid ${target} translations`);
+        }
+        texts.forEach((name, index) => {
+          translationsByName.get(name)[target] = translations[index];
+        });
+      }
+    }
+
+    for (const entry of pending) {
+      results[entry.index].translations[entry.target] = translationsByName.get(entry.name)[entry.target];
     }
   }
 
-  for (const entry of pending) {
-    results[entry.index].translations[entry.target] = translationsByName.get(entry.name)[entry.target];
+  const cacheUpdates = {};
+  entries.forEach((entry, index) => {
+    const name = entry.name.trim();
+    const key = translationCacheKey(entry.group, name);
+    const translations = results[index].translations;
+    nameTranslationCache.set(key, { source: name, group: entry.group, translations });
+    cacheUpdates[key] = { source: name, group: entry.group, translations };
+    for (const [target, translation] of Object.entries(translations)) {
+      translatedNames.set(translationKey(target, name), translation);
+    }
+  });
+  if (databaseReady && translationCacheRef && cloudUpdate) {
+    await cloudUpdate(translationCacheRef, cacheUpdates);
   }
   return results.map(result => result.translations);
 }
@@ -760,10 +824,24 @@ async function connectFirebase() {
     localAuthPersistence = authSdk.browserLocalPersistence;
     sessionAuthPersistence = authSdk.browserSessionPersistence;
     scheduleRef = databaseSdk.ref(database, "feedingSchedule");
+    translationCacheRef = databaseSdk.ref(database, "nameTranslations");
     cloudSet = databaseSdk.set;
+    cloudUpdate = databaseSdk.update;
+    let resolveTranslationCache;
+    translationCacheReady = new Promise(resolve => {
+      resolveTranslationCache = resolve;
+    });
     databaseReady = true;
     setSyncMessage("syncLoading");
     updatePermissions();
+    databaseSdk.onValue(translationCacheRef, snapshot => {
+      loadNameTranslationCache(snapshot.val());
+      resolveTranslationCache();
+      render();
+    }, error => {
+      console.error("Could not read the saved name translations:", error);
+      resolveTranslationCache();
+    });
     authSdk.onAuthStateChanged(auth, user => {
       isAdmin = Boolean(user && user.email?.toLowerCase() === firebaseConfig.adminEmail.toLowerCase());
       if (user && !isAdmin) showToast(t("unauthorized"));
