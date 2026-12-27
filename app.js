@@ -22,6 +22,7 @@ const languages = {
     deleteConfirm: "Delete the feeding routine for", saveError: "Could not save changes to the shared database.",
     invalidAnimal: "Enter an animal name and a valid daily limit.", invalidFood: "Enter a valid name and quantity for each food item.",
     saved: "Routine updated.", added: "Animal added.", deleted: "Routine deleted.", loginError: "Admin sign-in failed. Check the email and password.",
+    notifications: "Notifications", noNotifications: "No recent changes.", notificationAdded: "Added", notificationUpdated: "Updated", notificationDeleted: "Deleted",
     unauthorized: "This account does not have admin access.", firebaseError: "Firebase could not be initialized. Check the app configuration.",
     translationError: "Some names could not be translated. The free translation service may be unavailable or rate-limited.",
     dayNames: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -56,6 +57,7 @@ const languages = {
     deleteConfirm: "এর খাবারের রুটিন মুছে ফেলবেন:", saveError: "শেয়ার করা ডেটাবেসে পরিবর্তন সেভ করা যায়নি।",
     invalidAnimal: "প্রাণীর নাম ও সঠিক দৈনিক সীমা দিন।", invalidFood: "প্রতিটি খাবারের সঠিক নাম ও পরিমাণ দিন.",
     saved: "রুটিন আপডেট করা হয়েছে।", added: "নতুন প্রাণী যোগ করা হয়েছে।", deleted: "রুটিন মুছে ফেলা হয়েছে।",
+    notifications: "নোটিফিকেশন", noNotifications: "সাম্প্রতিক কোনো পরিবর্তন নেই।", notificationAdded: "যোগ করা হয়েছে", notificationUpdated: "আপডেট করা হয়েছে", notificationDeleted: "মুছে ফেলা হয়েছে",
     loginError: "অ্যাডমিন লগইন হয়নি। ইমেইল ও পাসওয়ার্ড পরীক্ষা করুন।", unauthorized: "এই অ্যাকাউন্টের অ্যাডমিন অ্যাক্সেস নেই।",
     firebaseError: "Firebase চালু করা যায়নি। অ্যাপের কনফিগারেশন পরীক্ষা করুন।",
     translationError: "কিছু নাম অনুবাদ করা যায়নি। বিনামূল্যের অনুবাদ সেবা বন্ধ থাকতে পারে বা সীমা পূর্ণ হতে পারে।",
@@ -99,6 +101,7 @@ const languages = {
     deleteConfirm: "هل تريد حذف خطة الإطعام لـ", saveError: "تعذر حفظ التغييرات في قاعدة البيانات المشتركة.",
     invalidAnimal: "أدخل اسم الحيوان والحد اليومي الصحيح.", invalidFood: "أدخل اسماً وكمية صحيحين لكل صنف طعام.",
     saved: "تم تحديث الخطة.", added: "تمت إضافة الحيوان.", deleted: "تم حذف الخطة.", loginError: "فشل دخول المسؤول. تحقق من البريد وكلمة المرور.",
+    notifications: "الإشعارات", noNotifications: "لا توجد تغييرات حديثة.", notificationAdded: "تمت الإضافة", notificationUpdated: "تم التحديث", notificationDeleted: "تم الحذف",
     unauthorized: "هذا الحساب غير مخوّل كمسؤول.", firebaseError: "تعذّر تشغيل Firebase. تحقق من إعدادات التطبيق.",
     translationError: "تعذّرت ترجمة بعض الأسماء. قد تكون خدمة الترجمة المجانية غير متاحة أو تجاوزت حد الاستخدام.",
     dayNames: ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"],
@@ -140,6 +143,7 @@ const languages = {
     deleteConfirm: "की भोजन दिनचर्या हटाएँ:", saveError: "साझा डेटाबेस में बदलाव सहेजे नहीं जा सके।",
     invalidAnimal: "पशु का नाम और सही दैनिक सीमा दर्ज करें।", invalidFood: "हर खाद्य सामग्री का सही नाम और मात्रा दर्ज करें।",
     saved: "दिनचर्या अपडेट हुई।", added: "पशु जोड़ा गया।", deleted: "दिनचर्या हटाई गई।", loginError: "एडमिन लॉगिन विफल। ईमेल और पासवर्ड जाँचें।",
+    notifications: "सूचनाएँ", noNotifications: "हाल में कोई बदलाव नहीं।", notificationAdded: "जोड़ा गया", notificationUpdated: "अपडेट किया गया", notificationDeleted: "हटाया गया",
     unauthorized: "इस खाते को एडमिन की अनुमति नहीं है।", firebaseError: "Firebase शुरू नहीं हो सका। ऐप कॉन्फ़िगरेशन जाँचें।",
     translationError: "कुछ नामों का अनुवाद नहीं हो सका। मुफ़्त अनुवाद सेवा अनुपलब्ध हो सकती है या उसकी सीमा पूरी हो सकती है।",
     dayNames: ["सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार", "रविवार"],
@@ -250,10 +254,17 @@ let isAdmin = false;
 let isSaving = false;
 let databaseReady = false;
 let scheduleRef = null;
+let databaseRootRef = null;
 let translationCacheRef = null;
-let cloudSet = null;
+let scheduleEventsRef = null;
 let cloudUpdate = null;
+let cloudPush = null;
 let translationCacheReady = Promise.resolve();
+let notificationEvents = [];
+let knownNotificationIds = new Set();
+let hasLoadedNotifications = false;
+let lastNotificationTimestamp = 0;
+let lastNotificationsReadAt = 0;
 let auth = null;
 let signIn = null;
 let signOut = null;
@@ -272,12 +283,20 @@ const animalForm = $("animalForm");
 const passwordInput = $("adminPassword");
 const passwordToggle = $("togglePassword");
 const languageSelect = $("languageSelect");
+const notificationButton = $("notificationButton");
+const notificationPanel = $("notificationPanel");
+const notificationList = $("notificationList");
 const t = key => languages[language][key];
 const locale = () => ({ en: "en-US", ar: "ar-u-nu-arab", bn: "bn-BD", hi: "hi-IN-u-nu-deva" })[language];
 const formatNumber = number => new Intl.NumberFormat(locale()).format(number);
 const currentDay = () => (new Date().getDay() + 6) % 7;
 const dayName = index => languages[language].dayNames[index];
 const animalCountLabel = count => count === 1 ? languages[language].animal : languages[language].animals;
+try {
+  lastNotificationsReadAt = Number(localStorage.getItem("animal-feeding-notifications-read-at")) || 0;
+} catch (error) {
+  console.error("Could not read the notification read state:", error);
+}
 const localizedTerm = (group, value, translations = {}) =>
   localizedTerms[language][group].get(normalizeTerm(value)) || translations?.[language] ||
   nameTranslationCache.get(translationCacheKey(group, value))?.translations?.[language] ||
@@ -296,6 +315,39 @@ function loadNameTranslationCache(value) {
       translatedNames.set(translationKey(target, entry.source), translation);
     }
   }
+}
+
+function renderNotifications() {
+  const unreadCount = notificationEvents.filter(event => event.createdAt > lastNotificationsReadAt).length;
+  const badge = $("notificationBadge");
+  badge.hidden = unreadCount === 0;
+  badge.textContent = unreadCount > 99 ? "99+" : String(unreadCount);
+  notificationButton.setAttribute("aria-expanded", String(!notificationPanel.hidden));
+  const recentEvents = [...notificationEvents].sort((left, right) => right.createdAt - left.createdAt).slice(0, 50);
+  if (!recentEvents.length) {
+    notificationList.innerHTML = `<p class="notification-empty">${t("noNotifications")}</p>`;
+    return;
+  }
+  notificationList.innerHTML = `<div class="notification-list">${recentEvents.map(event => {
+    const action = t(`notification${event.type[0].toUpperCase()}${event.type.slice(1)}`);
+    const animalName = localizedTerm("animalNames", event.name);
+    const message = `${action}: ${animalName} · ${dayName(event.day)} · ${t(event.meal)}`;
+    const timestamp = new Intl.DateTimeFormat(locale(), { dateStyle: "short", timeStyle: "short" }).format(event.createdAt);
+    return `<article class="notification-item${event.createdAt > lastNotificationsReadAt ? " unread" : ""}">
+      <p class="notification-message">${escapeHtml(message)}</p>
+      <time class="notification-time" datetime="${new Date(event.createdAt).toISOString()}">${escapeHtml(timestamp)}</time>
+    </article>`;
+  }).join("")}</div>`;
+}
+
+function markNotificationsRead() {
+  lastNotificationsReadAt = Math.max(lastNotificationsReadAt, ...notificationEvents.map(event => event.createdAt), 0);
+  try {
+    localStorage.setItem("animal-feeding-notifications-read-at", String(lastNotificationsReadAt));
+  } catch (error) {
+    console.error("Could not save the notification read state:", error);
+  }
+  renderNotifications();
 }
 
 function updateEditorName(input, group) {
@@ -408,6 +460,7 @@ function setLanguage(nextLanguage) {
   passwordToggle.setAttribute("aria-label", t(passwordInput.type === "password" ? "showPassword" : "hidePassword"));
   updatePermissions();
   setSyncMessage(databaseReady ? "syncReady" : "syncDemo", !databaseReady);
+  renderNotifications();
 }
 
 function render() {
@@ -639,11 +692,25 @@ function openEditor(animal = null) {
   $("animalName").focus();
 }
 
-async function saveSchedule(message) {
-  if (!isAdmin || !scheduleRef || !cloudSet) return;
+async function saveSchedule(message, change) {
+  if (!isAdmin || !scheduleRef || !databaseRootRef || !scheduleEventsRef || !cloudUpdate || !cloudPush) return;
   try {
     schedules[selectedMeal] = schedule;
-    await cloudSet(scheduleRef, schedules);
+    const eventRef = cloudPush(scheduleEventsRef);
+    const event = {
+      type: change.type,
+      name: change.name,
+      day: change.day,
+      meal: change.meal,
+      createdAt: Date.now()
+    };
+    const updates = { feedingSchedule: schedules, [`scheduleEvents/${eventRef.key}`]: event };
+    const nextEvents = [...notificationEvents, { id: eventRef.key, ...event }]
+      .sort((left, right) => left.createdAt - right.createdAt);
+    nextEvents.slice(0, -50).forEach(oldEvent => {
+      updates[`scheduleEvents/${oldEvent.id}`] = null;
+    });
+    await cloudUpdate(databaseRootRef, updates);
     lastSyncedSchedule = clone(schedules);
     render();
     showToast(message);
@@ -670,6 +737,23 @@ weekStrip.addEventListener("click", event => {
   render();
 });
 languageSelect.addEventListener("change", event => setLanguage(event.target.value));
+notificationButton.addEventListener("click", () => {
+  notificationPanel.hidden = !notificationPanel.hidden;
+  if (!notificationPanel.hidden) markNotificationsRead();
+  else renderNotifications();
+});
+document.addEventListener("click", event => {
+  if (!event.target.closest(".notifications-wrap") && !notificationPanel.hidden) {
+    notificationPanel.hidden = true;
+    renderNotifications();
+  }
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !notificationPanel.hidden) {
+    notificationPanel.hidden = true;
+    renderNotifications();
+  }
+});
 $("addAnimalButton").addEventListener("click", () => openEditor());
 $("addAnimalMobile").addEventListener("click", () => openEditor());
 animalList.addEventListener("click", event => {
@@ -681,7 +765,9 @@ animalList.addEventListener("click", event => {
   if (button.dataset.action === "edit" && animal) return openEditor(animal);
   if (button.dataset.action === "delete" && animal && window.confirm(`${t("deleteConfirm")} “${animal.name}” — ${dayName(selectedDay)}?`)) {
     schedule[selectedDay].animals = schedule[selectedDay].animals.filter(item => item.id !== animal.id);
-    void saveSchedule(t("deleted"));
+    void saveSchedule(t("deleted"), {
+      type: "deleted", name: animal.name, day: selectedDay, meal: selectedMeal
+    });
   }
 });
 $("addFoodButton").addEventListener("click", () => addFoodRow());
@@ -751,7 +837,9 @@ animalForm.addEventListener("submit", async event => {
       dayAnimals.push({ id: newId(), name, translations: animalTranslations, limit, items });
     }
     dialog.close();
-    await saveSchedule(wasEditing ? t("saved") : t("added"));
+    await saveSchedule(wasEditing ? t("saved") : t("added"), {
+      type: wasEditing ? "updated" : "added", name, day: selectedDay, meal: selectedMeal
+    });
   } catch (error) {
     console.error("Could not translate names before saving:", error);
     showToast(t("translationError"));
@@ -823,10 +911,12 @@ async function connectFirebase() {
     setAuthPersistence = authSdk.setPersistence;
     localAuthPersistence = authSdk.browserLocalPersistence;
     sessionAuthPersistence = authSdk.browserSessionPersistence;
+    databaseRootRef = databaseSdk.ref(database);
     scheduleRef = databaseSdk.ref(database, "feedingSchedule");
     translationCacheRef = databaseSdk.ref(database, "nameTranslations");
-    cloudSet = databaseSdk.set;
+    scheduleEventsRef = databaseSdk.ref(database, "scheduleEvents");
     cloudUpdate = databaseSdk.update;
+    cloudPush = databaseSdk.push;
     let resolveTranslationCache;
     translationCacheReady = new Promise(resolve => {
       resolveTranslationCache = resolve;
@@ -841,6 +931,45 @@ async function connectFirebase() {
     }, error => {
       console.error("Could not read the saved name translations:", error);
       resolveTranslationCache();
+    });
+    databaseSdk.onValue(databaseSdk.query(scheduleEventsRef, databaseSdk.limitToLast(50)), snapshot => {
+      const nextEvents = [];
+      snapshot.forEach(child => {
+        const value = child.val();
+        if (!value || !["added", "updated", "deleted"].includes(value.type) ||
+            typeof value.name !== "string" || value.name.length > 60 ||
+            !Number.isInteger(value.day) || value.day < 0 || value.day > 6 ||
+            !["morning", "afternoon"].includes(value.meal) ||
+            !Number.isFinite(value.createdAt) || value.createdAt < 0 || value.createdAt >= 8640000000000000) return;
+        nextEvents.push({ id: child.key, ...value });
+      });
+      const nextIds = new Set(nextEvents.map(event => event.id));
+      if (!hasLoadedNotifications) {
+        hasLoadedNotifications = true;
+        lastNotificationTimestamp = Math.max(0, ...nextEvents.map(event => event.createdAt));
+        if (!lastNotificationsReadAt) {
+          lastNotificationsReadAt = lastNotificationTimestamp;
+          try {
+            localStorage.setItem("animal-feeding-notifications-read-at", String(lastNotificationsReadAt));
+          } catch (error) {
+            console.error("Could not save the notification read state:", error);
+          }
+        }
+      } else {
+        const incoming = nextEvents.filter(event =>
+          !knownNotificationIds.has(event.id) && event.createdAt > lastNotificationTimestamp);
+        if (incoming.length) {
+          const newest = incoming[incoming.length - 1];
+          const action = t(`notification${newest.type[0].toUpperCase()}${newest.type.slice(1)}`);
+          showToast(`${action}: ${localizedTerm("animalNames", newest.name)}`);
+        }
+        lastNotificationTimestamp = Math.max(lastNotificationTimestamp, ...nextEvents.map(event => event.createdAt));
+      }
+      notificationEvents = nextEvents.sort((left, right) => right.createdAt - left.createdAt);
+      knownNotificationIds = nextIds;
+      renderNotifications();
+    }, error => {
+      console.error("Could not read schedule change notifications:", error);
     });
     authSdk.onAuthStateChanged(auth, user => {
       isAdmin = Boolean(user && user.email?.toLowerCase() === firebaseConfig.adminEmail.toLowerCase());
