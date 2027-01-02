@@ -3,9 +3,14 @@ const languages = {
     brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "ANIMAL CARE · WEEKLY PLANNER",
     pageTitle: "Feeding routine", subtitle: "Keep each day's food and portions organized in one place.",
     weeklySummary: "Weekly summary", animalEntries: "Weekly animal entries", foodItems: "Food items", weeklyRoutine: "Weekly routine", daysUnit: "days", language: "Language",
+    darkMode: "Switch to dark mode", lightMode: "Switch to light mode",
+    installApp: "Install app", iosInstallInstructions: "On your iPhone or iPad, tap Share in Safari, then choose Add to Home Screen.",
+    browserInstallInstructions: "If no install prompt appears, open your browser menu (⋮) and choose Install app or Add to Home screen.",
+    chooseInstallPlatform: "Choose your device to see the install options.", androidOption: "Android", iphoneOption: "iPhone",
     plannerTitle: "Weekly feeding plan", plannerHint: "Choose a feeding time and day to see animals and food portions", morning: "Morning", afternoon: "Afternoon", feedingTime: "Feeding time", addAnimal: "Add animal",
     daysOfWeek: "Days of the week", animals: "animals", animal: "animal", dailyLimit: "Daily limit", dailyLimitSummary: "Each animal has its own daily limit.", grams: "g",
     storageLabel: "Shared database:", syncLoading: "Connecting to shared feeding plan…", syncReady: "Live shared plan. Changes sync across devices.",
+    syncOffline: "The shared database is unavailable. Showing this device's saved plan.", syncOfflineEmpty: "The shared database is unavailable and no plan is saved here. Connect online to load it.",
     syncDemo: "Firebase is not configured. Add your project settings to enable shared data and admin access.",
     syncError: "Could not connect to the shared database. Check the Firebase setup and try again.",
     vetNote: "Consult the responsible veterinarian before changing animal portions.",
@@ -23,6 +28,8 @@ const languages = {
     invalidAnimal: "Enter an animal name and a valid daily limit.", invalidFood: "Enter a valid name and quantity for each food item.",
     saved: "Routine updated.", added: "Animal added.", deleted: "Routine deleted.", loginError: "Admin sign-in failed. Check the email and password.",
     notifications: "Notifications", noNotifications: "No recent changes.", notificationAdded: "Added", notificationUpdated: "Updated", notificationDeleted: "Deleted",
+    weekdayRoutinesCopied: "existing animal routines copied into missing weekdays.",
+    weekdayRoutinesMissingSource: "Some listed animals were not found in Thursday-Sunday, so they were not copied.",
     unauthorized: "This account does not have admin access.", firebaseError: "Firebase could not be initialized. Check the app configuration.",
     translationError: "Some names could not be translated. The free translation service may be unavailable or rate-limited.",
     dayNames: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -38,9 +45,14 @@ const languages = {
     brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "প্রাণীর যত্ন · সাপ্তাহিক পরিকল্পনা",
     pageTitle: "খাবারের রুটিন", subtitle: "প্রতিদিনের খাবার ও পরিমাণ এক জায়গায় গুছিয়ে রাখুন।",
     weeklySummary: "সাপ্তাহিক সারাংশ", animalEntries: "সাপ্তাহিক প্রাণী এন্ট্রি", foodItems: "খাবারের আইটেম", weeklyRoutine: "সাপ্তাহিক রুটিন", daysUnit: "দিন", language: "ভাষা",
+    darkMode: "ডার্ক মোড চালু করুন", lightMode: "লাইট মোড চালু করুন",
+    installApp: "অ্যাপ ইনস্টল করুন", iosInstallInstructions: "iPhone বা iPad-এ Safari-এর Share বোতাম চাপুন, তারপর Add to Home Screen নির্বাচন করুন।",
+    browserInstallInstructions: "ইনস্টল প্রম্পট না এলে, ব্রাউজারের মেনু (⋮) থেকে Install app বা Add to Home screen নির্বাচন করুন।",
+    chooseInstallPlatform: "ইনস্টল অপশন দেখতে আপনার ডিভাইস নির্বাচন করুন।", androidOption: "Android", iphoneOption: "iPhone",
     plannerTitle: "সাপ্তাহিক খাবারের তালিকা", plannerHint: "খাবারের সময় ও দিন নির্বাচন করে প্রাণী ও খাবারের পরিমাণ দেখুন", morning: "সকাল", afternoon: "বিকাল", feedingTime: "খাবারের সময়", addAnimal: "প্রাণী যোগ করুন",
     daysOfWeek: "সপ্তাহের দিন", animals: "টি প্রাণী", animal: "টি প্রাণী", dailyLimit: "দৈনিক সীমা", dailyLimitSummary: "প্রতিটি প্রাণীর জন্য আলাদা দৈনিক সীমা নির্ধারিত।", grams: "গ্রাম",
     storageLabel: "শেয়ার করা ডেটাবেস:", syncLoading: "শেয়ার করা খাবারের তালিকার সাথে সংযোগ হচ্ছে…", syncReady: "লাইভ শেয়ার করা তালিকা। পরিবর্তন সব ডিভাইসে সিঙ্ক হবে।",
+    syncOffline: "শেয়ার করা ডেটাবেসে সংযোগ নেই। এই ডিভাইসে সেভ থাকা তালিকা দেখানো হচ্ছে।", syncOfflineEmpty: "শেয়ার করা ডেটাবেসে সংযোগ নেই এবং এই ডিভাইসে তালিকা সেভ করা নেই। লোড করতে ইন্টারনেটে যুক্ত হন।",
     syncDemo: "Firebase সেটআপ করা নেই। শেয়ার করা ডেটা ও অ্যাডমিন অ্যাক্সেস চালু করতে প্রজেক্ট সেটিংস যোগ করুন।",
     syncError: "শেয়ার করা ডেটাবেসে সংযোগ করা যায়নি। Firebase সেটআপ পরীক্ষা করে আবার চেষ্টা করুন।",
     vetNote: "প্রাণীর খাবারের পরিমাণ পরিবর্তনের আগে দায়িত্বপ্রাপ্ত ভেটেরিনারিয়ানের পরামর্শ নিন।",
@@ -58,6 +70,8 @@ const languages = {
     invalidAnimal: "প্রাণীর নাম ও সঠিক দৈনিক সীমা দিন।", invalidFood: "প্রতিটি খাবারের সঠিক নাম ও পরিমাণ দিন.",
     saved: "রুটিন আপডেট করা হয়েছে।", added: "নতুন প্রাণী যোগ করা হয়েছে।", deleted: "রুটিন মুছে ফেলা হয়েছে।",
     notifications: "নোটিফিকেশন", noNotifications: "সাম্প্রতিক কোনো পরিবর্তন নেই।", notificationAdded: "যোগ করা হয়েছে", notificationUpdated: "আপডেট করা হয়েছে", notificationDeleted: "মুছে ফেলা হয়েছে",
+    weekdayRoutinesCopied: "টি প্রাণীর আগের রুটিন বাকি কর্মদিবসে যোগ হয়েছে।",
+    weekdayRoutinesMissingSource: "কিছু প্রাণীর Thursday-Sunday রুটিন পাওয়া যায়নি, তাই সেগুলো কপি হয়নি।",
     loginError: "অ্যাডমিন লগইন হয়নি। ইমেইল ও পাসওয়ার্ড পরীক্ষা করুন।", unauthorized: "এই অ্যাকাউন্টের অ্যাডমিন অ্যাক্সেস নেই।",
     firebaseError: "Firebase চালু করা যায়নি। অ্যাপের কনফিগারেশন পরীক্ষা করুন।",
     translationError: "কিছু নাম অনুবাদ করা যায়নি। বিনামূল্যের অনুবাদ সেবা বন্ধ থাকতে পারে বা সীমা পূর্ণ হতে পারে।",
@@ -65,7 +79,9 @@ const languages = {
     dayShort: ["সোম", "মঙ্গল", "বুধ", "বৃহস্পতি", "শুক্র", "শনি", "রবি"],
     animalNames: {
       "red panda": "লাল পান্ডা", capuchin: "কাপুচিন বানর", meerkat: "মিরক্যাট", macaw: "ম্যাকাও",
-      tortoise: "কচ্ছপ", lemur: "লেমুর", chimpanzee: "শিম্পাঞ্জি", squirrel: "কাঠবিড়ালি", mona: "মোনা",
+      tortoise: "কচ্ছপ", lemur: "লেমুর", chimpanzee: "শিম্পাঞ্জি", "chimpanzee (peter)": "শিম্পাঞ্জি (পিটার)",
+      "chimpanzee (male)": "শিম্পাঞ্জি (পুরুষ)", "chimpanzee (female)": "শিম্পাঞ্জি (স্ত্রী)",
+      squirrel: "কাঠবিড়ালি", mona: "মোনা",
       baboon: "বেবুন", "baboon(small)": "ছোট বেবুন", "baboon (small)": "ছোট বেবুন", vervet: "ভার্ভেট বানর"
     },
     foodNames: {
@@ -82,9 +98,14 @@ const languages = {
     brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "رعاية الحيوانات · مخطط أسبوعي",
     pageTitle: "روتين الإطعام", subtitle: "نظّم طعام كل يوم وكمياته في مكان واحد.",
     weeklySummary: "ملخص الأسبوع", animalEntries: "سجلات الحيوانات الأسبوعية", foodItems: "أصناف الطعام", weeklyRoutine: "الروتين الأسبوعي", daysUnit: "أيام", language: "اللغة",
+    darkMode: "تفعيل الوضع الداكن", lightMode: "تفعيل الوضع الفاتح",
+    installApp: "تثبيت التطبيق", iosInstallInstructions: "على iPhone أو iPad، اضغط على «مشاركة» في Safari ثم اختر «إضافة إلى الشاشة الرئيسية».",
+    browserInstallInstructions: "إذا لم يظهر طلب التثبيت، افتح قائمة المتصفح (⋮) واختر تثبيت التطبيق أو الإضافة إلى الشاشة الرئيسية.",
+    chooseInstallPlatform: "اختر جهازك لعرض خيارات التثبيت.", androidOption: "Android", iphoneOption: "iPhone",
     plannerTitle: "خطة الإطعام الأسبوعية", plannerHint: "اختر وقت الإطعام واليوم لعرض الحيوانات وكميات الطعام", morning: "الصباح", afternoon: "بعد الظهر", feedingTime: "وقت الإطعام", addAnimal: "إضافة حيوان",
     daysOfWeek: "أيام الأسبوع", animals: "حيوانات", animal: "حيوان", dailyLimit: "الحد اليومي", dailyLimitSummary: "لكل حيوان حد يومي خاص به.", grams: "غ",
     storageLabel: "قاعدة البيانات المشتركة:", syncLoading: "جارٍ الاتصال بخطة الإطعام المشتركة…", syncReady: "الخطة المشتركة مباشرة. تتم مزامنة التغييرات بين الأجهزة.",
+    syncOffline: "قاعدة البيانات المشتركة غير متاحة. يتم عرض الخطة المحفوظة على هذا الجهاز.", syncOfflineEmpty: "قاعدة البيانات المشتركة غير متاحة ولا توجد خطة محفوظة على هذا الجهاز. اتصل بالإنترنت لتحميلها.",
     syncDemo: "لم يتم إعداد Firebase. أضف إعدادات المشروع لتفعيل البيانات المشتركة ووصول المسؤول.",
     syncError: "تعذر الاتصال بقاعدة البيانات المشتركة. تحقق من إعداد Firebase وحاول مرة أخرى.",
     vetNote: "استشر الطبيب البيطري المسؤول قبل تغيير حصص الطعام للحيوانات.",
@@ -102,6 +123,8 @@ const languages = {
     invalidAnimal: "أدخل اسم الحيوان والحد اليومي الصحيح.", invalidFood: "أدخل اسماً وكمية صحيحين لكل صنف طعام.",
     saved: "تم تحديث الخطة.", added: "تمت إضافة الحيوان.", deleted: "تم حذف الخطة.", loginError: "فشل دخول المسؤول. تحقق من البريد وكلمة المرور.",
     notifications: "الإشعارات", noNotifications: "لا توجد تغييرات حديثة.", notificationAdded: "تمت الإضافة", notificationUpdated: "تم التحديث", notificationDeleted: "تم الحذف",
+    weekdayRoutinesCopied: "روتين حيوانات موجود نُسخ إلى أيام الأسبوع الناقصة.",
+    weekdayRoutinesMissingSource: "تعذر العثور على روتين بعض الحيوانات من الخميس إلى الأحد، لذلك لم تُنسخ.",
     unauthorized: "هذا الحساب غير مخوّل كمسؤول.", firebaseError: "تعذّر تشغيل Firebase. تحقق من إعدادات التطبيق.",
     translationError: "تعذّرت ترجمة بعض الأسماء. قد تكون خدمة الترجمة المجانية غير متاحة أو تجاوزت حد الاستخدام.",
     dayNames: ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"],
@@ -124,9 +147,14 @@ const languages = {
     brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "पशु देखभाल · साप्ताहिक योजनाकार",
     pageTitle: "भोजन दिनचर्या", subtitle: "हर दिन का भोजन और मात्रा एक ही जगह व्यवस्थित रखें।",
     weeklySummary: "साप्ताहिक सारांश", animalEntries: "साप्ताहिक पशु प्रविष्टियाँ", foodItems: "खाद्य सामग्री", weeklyRoutine: "साप्ताहिक दिनचर्या", daysUnit: "दिन", language: "भाषा",
+    darkMode: "डार्क मोड चालू करें", lightMode: "लाइट मोड चालू करें",
+    installApp: "ऐप इंस्टॉल करें", iosInstallInstructions: "iPhone या iPad पर Safari में Share पर टैप करें, फिर Add to Home Screen चुनें।",
+    browserInstallInstructions: "इंस्टॉल प्रॉम्प्ट न दिखे, तो ब्राउज़र मेनू (⋮) खोलें और Install app या Add to Home screen चुनें।",
+    chooseInstallPlatform: "इंस्टॉल विकल्प देखने के लिए अपना डिवाइस चुनें।", androidOption: "Android", iphoneOption: "iPhone",
     plannerTitle: "साप्ताहिक भोजन योजना", plannerHint: "पशु और भोजन की मात्रा देखने के लिए भोजन का समय और दिन चुनें", morning: "सुबह", afternoon: "दोपहर", feedingTime: "भोजन का समय", addAnimal: "पशु जोड़ें",
     daysOfWeek: "सप्ताह के दिन", animals: "पशु", animal: "पशु", dailyLimit: "दैनिक सीमा", dailyLimitSummary: "हर पशु की अपनी दैनिक सीमा है।", grams: "ग्रा",
     storageLabel: "साझा डेटाबेस:", syncLoading: "साझा भोजन योजना से जुड़ रहे हैं…", syncReady: "लाइव साझा योजना। बदलाव सभी डिवाइस पर सिंक होंगे।",
+    syncOffline: "साझा डेटाबेस उपलब्ध नहीं है। इस डिवाइस पर सहेजी गई योजना दिखाई जा रही है।", syncOfflineEmpty: "साझा डेटाबेस उपलब्ध नहीं है और इस डिवाइस पर कोई योजना सहेजी नहीं गई। इसे लोड करने के लिए इंटरनेट से जुड़ें।",
     syncDemo: "Firebase कॉन्फ़िगर नहीं है। साझा डेटा और एडमिन पहुँच के लिए प्रोजेक्ट सेटिंग जोड़ें।",
     syncError: "साझा डेटाबेस से कनेक्ट नहीं हो सका। Firebase सेटअप जाँचें और फिर प्रयास करें।",
     vetNote: "पशुओं की मात्रा बदलने से पहले जिम्मेदार पशु चिकित्सक से सलाह लें।",
@@ -144,6 +172,8 @@ const languages = {
     invalidAnimal: "पशु का नाम और सही दैनिक सीमा दर्ज करें।", invalidFood: "हर खाद्य सामग्री का सही नाम और मात्रा दर्ज करें।",
     saved: "दिनचर्या अपडेट हुई।", added: "पशु जोड़ा गया।", deleted: "दिनचर्या हटाई गई।", loginError: "एडमिन लॉगिन विफल। ईमेल और पासवर्ड जाँचें।",
     notifications: "सूचनाएँ", noNotifications: "हाल में कोई बदलाव नहीं।", notificationAdded: "जोड़ा गया", notificationUpdated: "अपडेट किया गया", notificationDeleted: "हटाया गया",
+    weekdayRoutinesCopied: "मौजूदा पशु दिनचर्याएँ बाकी कार्यदिवसों में जोड़ी गईं।",
+    weekdayRoutinesMissingSource: "कुछ पशुओं की गुरुवार-रविवार की दिनचर्या नहीं मिली, इसलिए वे कॉपी नहीं हुए।",
     unauthorized: "इस खाते को एडमिन की अनुमति नहीं है।", firebaseError: "Firebase शुरू नहीं हो सका। ऐप कॉन्फ़िगरेशन जाँचें।",
     translationError: "कुछ नामों का अनुवाद नहीं हो सका। मुफ़्त अनुवाद सेवा अनुपलब्ध हो सकती है या उसकी सीमा पूरी हो सकती है।",
     dayNames: ["सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार", "रविवार"],
@@ -165,10 +195,21 @@ const languages = {
   }
 };
 
-const DAYS = [
-  { index: 0 }, { index: 1 }, { index: 2 }, { index: 3 }, { index: 4 }, { index: 5 }, { index: 6 }
-];
+const DAY_DISPLAY_ORDER = [5, 6, 0, 1, 2, 3, 4];
 const normalizeTerm = value => String(value).trim().toLowerCase().replace(/\s+/g, " ");
+const WEEKDAY_COPY_ANIMALS = new Set([
+  "Lemur",
+  "Squirrel",
+  "Baboon",
+  "Baboon (small)",
+  "Vervet",
+  "Rhesus",
+  "Mona",
+  "Rhesus (Single)",
+  "Chimpanzee (Peter)",
+  "Chimpanzee (Male)",
+  "Chimpanzee (Female)"
+].map(normalizeTerm));
 const sourceLanguage = value => {
   if (/[\u0980-\u09ff]/u.test(value)) return "bn";
   if (/[\u0600-\u06ff]/u.test(value)) return "ar";
@@ -200,26 +241,9 @@ const firebaseConfig = {
   appId: "1:463633206960:web:67afcce18f2dae266b7575",
   adminEmail: "jamesmr283@gmail.com"
 };
-const demoSchedule = [
-  { animals: [{ name: "Red Panda", limit: 800, items: [{ name: "আপেল", qty: 200, unit: "g" }, { name: "নাশপাতি", qty: 150, unit: "g" }, { name: "বাঁশপাতা", qty: 100, unit: "g" }] }] },
-  { animals: [{ name: "Capuchin", limit: 650, items: [{ name: "কলা", qty: 2, unit: "pcs" }, { name: "সেদ্ধ ডিম", qty: 1, unit: "pcs" }, { name: "মিষ্টি আলু", qty: 150, unit: "g" }] }] },
-  { animals: [{ name: "Meerkat", limit: 500, items: [{ name: "সেদ্ধ ডিম", qty: 2, unit: "pcs" }, { name: "গাজর", qty: 100, unit: "g" }, { name: "কুমড়ার বিচি", qty: 20, unit: "g" }] }] },
-  { animals: [{ name: "Macaw", limit: 400, items: [{ name: "পেঁপে", qty: 120, unit: "g" }, { name: "কাঠবাদাম", qty: 5, unit: "pcs" }, { name: "শাকপাতা", qty: 80, unit: "g" }] }] },
-  { animals: [{ name: "Tortoise", limit: 700, items: [{ name: "লেটুস পাতা", qty: 200, unit: "g" }, { name: "ক্যাকটাস", qty: 150, unit: "g" }, { name: "গাজর", qty: 100, unit: "g" }] }] },
-  { animals: [{ name: "Lemur", limit: 700, items: [{ name: "ডিম", qty: 5, unit: "pcs" }, { name: "বিটরুট", qty: 100, unit: "g" }, { name: "পাতা", qty: 100, unit: "g" }, { name: "আলু", qty: 100, unit: "g" }] }] },
-  { animals: [{ name: "Chimpanzee", limit: 1200, items: [{ name: "কলা", qty: 2, unit: "pcs" }, { name: "পেঁপে", qty: 200, unit: "g" }, { name: "পাতা", qty: 150, unit: "g" }, { name: "শসা", qty: 100, unit: "g" }] }] }
-];
 const clone = value => JSON.parse(JSON.stringify(value));
 const newId = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`;
-const makeSchedule = () => demoSchedule.map((day, dayIndex) => ({
-  id: `demo-day-${dayIndex}`,
-  animals: day.animals.map((animal, animalIndex) => ({
-    id: `demo-animal-${dayIndex}-${animalIndex}`,
-    name: animal.name,
-    limit: animal.limit,
-    items: animal.items.map((item, itemIndex) => ({ ...item, id: `demo-food-${dayIndex}-${animalIndex}-${itemIndex}` }))
-  }))
-}));
+const makeSchedule = () => Array.from({ length: 7 }, () => ({ id: newId(), animals: [] }));
 const makeSchedules = () => {
   const morning = makeSchedule();
   return { morning, afternoon: clone(morning) };
@@ -232,6 +256,27 @@ const isValidSchedules = value => isValidSchedule(value) ||
 const normalizeSchedules = value => isValidSchedule(value)
   ? { morning: value, afternoon: clone(value) }
   : { morning: value.morning, afternoon: value.afternoon };
+const scheduleCacheKey = "animal-feeding-shared-schedule-v1";
+function loadCachedSchedules() {
+  try {
+    const stored = localStorage.getItem(scheduleCacheKey);
+    if (!stored) return null;
+    const value = JSON.parse(stored);
+    return isValidSchedules(value) ? normalizeSchedules(value) : null;
+  } catch (error) {
+    console.error("Could not read the saved offline feeding plan:", error);
+    return null;
+  }
+}
+function cacheSchedules(value) {
+  try {
+    localStorage.setItem(scheduleCacheKey, JSON.stringify(value));
+    return true;
+  } catch (error) {
+    console.error("Could not save the feeding plan for offline use:", error);
+    return false;
+  }
+}
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[char]);
@@ -243,7 +288,9 @@ try {
   console.error("Could not read the saved language preference:", error);
 }
 if (!languages[language]) language = "en";
-let schedules = makeSchedules();
+const cachedSchedules = loadCachedSchedules();
+let schedules = cachedSchedules || makeSchedules();
+let hasCachedSchedule = Boolean(cachedSchedules);
 let selectedMeal = "morning";
 let schedule = schedules[selectedMeal];
 let lastSyncedSchedule = clone(schedules);
@@ -252,6 +299,9 @@ let editingAnimalId = null;
 let toastTimeout;
 let isAdmin = false;
 let isSaving = false;
+let hasSharedSchedule = false;
+let isCopyingWeekdayRoutines = false;
+let syncMessageKey = "syncDemo";
 let databaseReady = false;
 let scheduleRef = null;
 let databaseRootRef = null;
@@ -286,12 +336,63 @@ const languageSelect = $("languageSelect");
 const notificationButton = $("notificationButton");
 const notificationPanel = $("notificationPanel");
 const notificationList = $("notificationList");
+const themeToggle = $("themeToggle");
+const installAppButton = $("installAppButton");
+const installInstructionsDialog = $("installInstructionsDialog");
+const installInstructionsText = $("installInstructionsText");
 const t = key => languages[language][key];
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+let themePreference = "system";
+try {
+  const savedTheme = localStorage.getItem("animal-feeding-theme");
+  if (savedTheme === "light" || savedTheme === "dark") themePreference = savedTheme;
+} catch (error) {
+  console.error("Could not read the saved theme preference:", error);
+}
+function applyTheme() {
+  const isDark = themePreference === "dark" || (themePreference === "system" && systemTheme.matches);
+  const theme = isDark ? "dark" : "light";
+  const label = t(isDark ? "lightMode" : "darkMode");
+  document.documentElement.dataset.theme = theme;
+  themeToggle.setAttribute("aria-label", label);
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.title = label;
+  themeToggle.querySelector('[data-theme-icon="dark"]').hidden = isDark;
+  themeToggle.querySelector('[data-theme-icon="light"]').hidden = !isDark;
+  document.querySelector('meta[name="theme-color"]').content = isDark ? "#101923" : "#f4f6f1";
+}
 const locale = () => ({ en: "en-US", ar: "ar-u-nu-arab", bn: "bn-BD", hi: "hi-IN-u-nu-deva" })[language];
 const formatNumber = number => new Intl.NumberFormat(locale()).format(number);
 const currentDay = () => (new Date().getDay() + 6) % 7;
 const dayName = index => languages[language].dayNames[index];
 const animalCountLabel = count => count === 1 ? languages[language].animal : languages[language].animals;
+const isStandalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+let deferredInstallPrompt = null;
+function showInstallInstructions(key) {
+  installInstructionsText.dataset.i18n = key;
+  installInstructionsText.textContent = t(key);
+  installInstructionsText.hidden = false;
+}
+function setInstallButtonVisible(visible) {
+  installAppButton.hidden = !visible;
+  $("appTopbar").classList.toggle("install-available", visible);
+}
+setInstallButtonVisible(!isStandalone);
+window.addEventListener("beforeinstallprompt", event => {
+  if (isStandalone) return;
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  setInstallButtonVisible(true);
+});
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  setInstallButtonVisible(false);
+});
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  navigator.serviceWorker.register("./service-worker.js").catch(error => {
+    console.error("Could not register the app service worker:", error);
+  });
+}
 try {
   lastNotificationsReadAt = Number(localStorage.getItem("animal-feeding-notifications-read-at")) || 0;
 } catch (error) {
@@ -398,6 +499,7 @@ function showToast(message) {
 }
 
 function setSyncMessage(key, isError = false) {
+  syncMessageKey = key;
   const note = $("syncNote");
   note.classList.toggle("sync-status", true);
   note.classList.toggle("error", isError);
@@ -459,7 +561,8 @@ function setLanguage(nextLanguage) {
   $("closeLoginButton").setAttribute("aria-label", t("close"));
   passwordToggle.setAttribute("aria-label", t(passwordInput.type === "password" ? "showPassword" : "hidePassword"));
   updatePermissions();
-  setSyncMessage(databaseReady ? "syncReady" : "syncDemo", !databaseReady);
+  setSyncMessage(syncMessageKey, !["syncReady", "syncLoading"].includes(syncMessageKey));
+  applyTheme();
   renderNotifications();
 }
 
@@ -471,10 +574,10 @@ function render() {
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", String(active));
   });
-  weekStrip.innerHTML = DAYS.map((day, index) => {
-    const isToday = index === currentDay();
-    return `<button class="day-button${index === selectedDay ? " active" : ""}${isToday ? " today" : ""}" type="button" role="tab" aria-selected="${index === selectedDay}" data-day="${index}">
-      <span class="day-short">${messages.dayShort[index]}</span><span class="day-count">${formatNumber(schedule[index].animals.length)} ${animalCountLabel(schedule[index].animals.length)}</span>
+  weekStrip.innerHTML = DAY_DISPLAY_ORDER.map(dayIndex => {
+    const isToday = dayIndex === currentDay();
+    return `<button class="day-button${dayIndex === selectedDay ? " active" : ""}${isToday ? " today" : ""}" type="button" role="tab" aria-selected="${dayIndex === selectedDay}" data-day="${dayIndex}">
+      <span class="day-short">${messages.dayShort[dayIndex]}</span><span class="day-count">${formatNumber(schedule[dayIndex].animals.length)} ${animalCountLabel(schedule[dayIndex].animals.length)}</span>
     </button>`;
   }).join("");
 
@@ -712,6 +815,7 @@ async function saveSchedule(message, change) {
     });
     await cloudUpdate(databaseRootRef, updates);
     lastSyncedSchedule = clone(schedules);
+    hasCachedSchedule = cacheSchedules(schedules) || hasCachedSchedule;
     render();
     showToast(message);
   } catch (error) {
@@ -720,6 +824,99 @@ async function saveSchedule(message, change) {
     schedule = schedules[selectedMeal];
     render();
     showToast(t("saveError"));
+  }
+}
+
+async function copyMissingWeekdayRoutines() {
+  if (!isAdmin || !databaseReady || !hasSharedSchedule || isSaving || isCopyingWeekdayRoutines ||
+      !databaseRootRef || !scheduleEventsRef || !cloudUpdate || !cloudPush) return;
+
+  isCopyingWeekdayRoutines = true;
+  try {
+    const updatedSchedules = clone(schedules);
+    const copiedByDayMeal = new Map();
+    const missingSources = new Set();
+    let copiedCount = 0;
+
+    for (const meal of ["morning", "afternoon"]) {
+      const days = updatedSchedules[meal];
+      if (!Array.isArray(days) || days.length !== 7) continue;
+
+      const templates = new Map();
+      days.slice(3).flatMap(day => day.animals).forEach(animal => {
+        const key = normalizeTerm(animal.name);
+        if (WEEKDAY_COPY_ANIMALS.has(key) && !templates.has(key)) templates.set(key, animal);
+      });
+
+      for (let dayIndex = 0; dayIndex < 3; dayIndex += 1) {
+        const targetDay = days[dayIndex];
+        const existingNames = new Set(targetDay.animals.map(animal => normalizeTerm(animal.name)));
+        for (const animalName of WEEKDAY_COPY_ANIMALS) {
+          if (existingNames.has(animalName)) continue;
+          const template = templates.get(animalName);
+          if (!template) {
+            missingSources.add(animalName);
+            continue;
+          }
+
+          const copiedAnimal = clone(template);
+          copiedAnimal.id = newId();
+          copiedAnimal.items = copiedAnimal.items.map(item => ({ ...item, id: newId() }));
+          targetDay.animals.push(copiedAnimal);
+          existingNames.add(animalName);
+          copiedCount += 1;
+          const key = `${meal}|${dayIndex}`;
+          copiedByDayMeal.set(key, (copiedByDayMeal.get(key) || 0) + 1);
+        }
+      }
+    }
+
+    if (missingSources.size) {
+      console.warn("No Thursday-Sunday routine was found for:", [...missingSources]);
+    }
+    if (!copiedCount) {
+      if (missingSources.size) showToast(t("weekdayRoutinesMissingSource"));
+      return;
+    }
+
+    const updates = { feedingSchedule: updatedSchedules };
+    const newEvents = [];
+    for (const [key, count] of copiedByDayMeal) {
+      const [meal, day] = key.split("|");
+      const eventRef = cloudPush(scheduleEventsRef);
+      const event = {
+        type: "added",
+        name: `${count} animal routines`,
+        day: Number(day),
+        meal,
+        createdAt: Date.now()
+      };
+      updates[`scheduleEvents/${eventRef.key}`] = event;
+      newEvents.push({ id: eventRef.key, ...event });
+    }
+    const nextEvents = [...notificationEvents, ...newEvents]
+      .sort((left, right) => left.createdAt - right.createdAt);
+    nextEvents.slice(0, -50).forEach(oldEvent => {
+      updates[`scheduleEvents/${oldEvent.id}`] = null;
+    });
+
+    schedules = updatedSchedules;
+    schedule = schedules[selectedMeal];
+    await cloudUpdate(databaseRootRef, updates);
+    lastSyncedSchedule = clone(schedules);
+    hasCachedSchedule = cacheSchedules(schedules) || hasCachedSchedule;
+    render();
+    showToast(missingSources.size
+      ? t("weekdayRoutinesMissingSource")
+      : `${formatNumber(copiedCount)} ${t("weekdayRoutinesCopied")}`);
+  } catch (error) {
+    console.error("Could not copy existing routines into missing weekdays:", error);
+    schedules = clone(lastSyncedSchedule);
+    schedule = schedules[selectedMeal];
+    render();
+    showToast(t("saveError"));
+  } finally {
+    isCopyingWeekdayRoutines = false;
   }
 }
 
@@ -737,6 +934,54 @@ weekStrip.addEventListener("click", event => {
   render();
 });
 languageSelect.addEventListener("change", event => setLanguage(event.target.value));
+themeToggle.addEventListener("click", () => {
+  themePreference = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  try {
+    localStorage.setItem("animal-feeding-theme", themePreference);
+  } catch (error) {
+    console.error("Could not save the theme preference:", error);
+  }
+  applyTheme();
+});
+const updateThemeFromSystem = () => {
+  if (themePreference === "system") applyTheme();
+};
+if (typeof systemTheme.addEventListener === "function") {
+  systemTheme.addEventListener("change", updateThemeFromSystem);
+} else {
+  systemTheme.addListener(updateThemeFromSystem);
+}
+installAppButton.addEventListener("click", async () => {
+  if (!isStandalone) installInstructionsDialog.showModal();
+});
+$("installAndroidButton").addEventListener("click", async () => {
+  if (!deferredInstallPrompt) {
+    showInstallInstructions("browserInstallInstructions");
+    return;
+  }
+  const installPrompt = deferredInstallPrompt;
+  deferredInstallPrompt = null;
+  installInstructionsDialog.close();
+  installAppButton.disabled = true;
+  try {
+    await installPrompt.prompt();
+    const { outcome } = await installPrompt.userChoice;
+    if (outcome === "accepted") setInstallButtonVisible(false);
+    else {
+      showInstallInstructions("browserInstallInstructions");
+      installInstructionsDialog.showModal();
+    }
+  } catch (error) {
+    console.error("Could not show the app install prompt:", error);
+    showInstallInstructions("browserInstallInstructions");
+    installInstructionsDialog.showModal();
+  } finally {
+    installAppButton.disabled = false;
+  }
+});
+$("installIphoneButton").addEventListener("click", () => showInstallInstructions("iosInstallInstructions"));
+$("closeInstallInstructionsButton").addEventListener("click", () => installInstructionsDialog.close());
+$("doneInstallInstructionsButton").addEventListener("click", () => installInstructionsDialog.close());
 notificationButton.addEventListener("click", () => {
   notificationPanel.hidden = !notificationPanel.hidden;
   if (!notificationPanel.hidden) markNotificationsRead();
@@ -975,9 +1220,11 @@ async function connectFirebase() {
       isAdmin = Boolean(user && user.email?.toLowerCase() === firebaseConfig.adminEmail.toLowerCase());
       if (user && !isAdmin) showToast(t("unauthorized"));
       updatePermissions();
+      void copyMissingWeekdayRoutines();
     });
     databaseSdk.onValue(scheduleRef, snapshot => {
       const remoteSchedule = snapshot.val();
+      hasSharedSchedule = false;
       if (remoteSchedule !== null) {
         if (!isValidSchedules(remoteSchedule)) {
           console.error("The shared feeding plan has an invalid format.");
@@ -985,20 +1232,23 @@ async function connectFirebase() {
           return;
         }
         schedules = normalizeSchedules(remoteSchedule);
+        hasSharedSchedule = true;
       } else {
         schedules = makeSchedules();
       }
       schedule = schedules[selectedMeal];
       lastSyncedSchedule = clone(schedules);
+      hasCachedSchedule = cacheSchedules(schedules) || hasCachedSchedule;
       render();
       setSyncMessage("syncReady");
+      void copyMissingWeekdayRoutines();
     }, error => {
       console.error("Could not read the shared feeding plan:", error);
-      setSyncMessage("syncError", true);
+      setSyncMessage(hasCachedSchedule ? "syncOffline" : "syncOfflineEmpty", !hasCachedSchedule);
     });
   } catch (error) {
     console.error("Could not initialize Firebase:", error);
-    setSyncMessage("firebaseError", true);
+    setSyncMessage(hasCachedSchedule ? "syncOffline" : "syncOfflineEmpty", !hasCachedSchedule);
     updatePermissions();
   }
 }
